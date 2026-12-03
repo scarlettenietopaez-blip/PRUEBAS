@@ -8,7 +8,7 @@
 <link rel="shortcut icon" type="image/png" href="assets/logo-allpa-20264.png?v=1">
 <link rel="apple-touch-icon" href="assets/logo-allpa-20264.png?v=1">
 <title>ALLPA - Anteproyecto de Subdivisión Predial</title>
-<!-- ALLPA · Anteproyecto de Subdivisión · Ajustes 2026-12-03 · GeoJSON sin modificar -->
+<!-- ALLPA · Anteproyecto de Subdivisión · Ajustes 2026-12-03 v2 · scroll + proyectista unificado -->
 <!-- ALLPA Anteproyecto de Subdivisión · V2026.12.02.2 -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -41,7 +41,8 @@ aside{height:100%;overflow:hidden;display:flex;flex-direction:column}
 section.right{height:100%;min-width:0;display:flex;flex-direction:column}
 .tabs{display:flex;gap:8px;flex:0 0 auto;margin-bottom:10px;padding:7px 8px 9px;border-radius:18px;background:#edf3f7}
 .tab-btn{opacity:.68;border-bottom:4px solid transparent}.tab-btn.active{opacity:1;background:var(--azul3);border-bottom-color:#d91f3d}
-.content-scroll{flex:1;min-height:0;overflow:auto;padding-right:5px;padding-bottom:24px}
+.content-scroll{flex:1;min-height:0;overflow-y:scroll;overflow-x:auto;scrollbar-gutter:stable;padding-right:8px;padding-bottom:24px}
+.content-scroll::-webkit-scrollbar{width:11px;height:11px}.content-scroll::-webkit-scrollbar-track{background:#e7edf3;border-radius:999px}.content-scroll::-webkit-scrollbar-thumb{background:#8799aa;border:2px solid #e7edf3;border-radius:999px}.content-scroll::-webkit-scrollbar-thumb:hover{background:#667b8e}
 .tab{display:none}.tab.active{display:block}
 .section-title{background:#f8fafc;border-left:4px solid var(--rojo);padding:9px 12px;margin:16px 0 10px;font-weight:900;color:var(--azul);text-transform:uppercase}
 label{display:block;margin-bottom:5px;font-size:10px;font-weight:800;color:#344054;text-transform:uppercase}
@@ -49,7 +50,7 @@ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;borde
 textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{font-size:10px;color:var(--muted)}
 .party-table,.form-table,.pit-table{width:100%;border-collapse:collapse}.party-table th,.party-table td,.form-table th,.form-table td{border:1px solid var(--linea);padding:7px}.party-table th,.form-table th{background:#e7eff6;color:#143752;font-size:10px;text-transform:uppercase;text-align:left}
 .party-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.party-actions button{font-size:10px}.party-remove{background:#c92d43!important}.hidden{display:none!important}
-.project-prof-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.inline-check{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;text-transform:none}.inline-check input{width:auto}
+.project-prof-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:10px}.inline-check{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;text-transform:none}.inline-check input{width:auto}
 .catastral-panel{border:1px solid #b8cbe0;border-radius:12px;padding:10px;background:#f8fbff}
 .catastral-line{display:grid;grid-template-columns:46px 46px 86px 86px 70px 70px minmax(160px,1fr) 42px;gap:6px;align-items:end}
 .catastral-info{display:grid;grid-template-columns:1.2fr .55fr 1.2fr;gap:8px;margin-top:10px}
@@ -139,13 +140,11 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
   <div class="project-prof-row" style="margin-top:12px">
    <div class="field">
     <label>Proyectista</label>
-    <select id="proyectistaSelect"><option value="">Cargando profesionales...</option></select>
-    <label class="inline-check" style="margin-top:7px"><input type="checkbox" id="proyectistaManualToggle"> Ingresar proyectista manualmente</label>
-    <input id="proyectistaManual" class="hidden" placeholder="Nombre completo" style="margin-top:7px">
+    <input id="proyectistaSelect" list="proyectistaDatalist" placeholder="Escriba o seleccione un profesional registrado..." autocomplete="off">
+    <datalist id="proyectistaDatalist"></datalist>
     <div id="profStatus" class="mini"></div>
    </div>
-   <div class="field"><label>Registro Municipal</label><input id="registroMunicipal" readonly></div>
-   <div class="field"><label>RUC/Cédula proyectista</label><input id="rucProy" readonly></div>
+   <div class="field"><label>RUC/Cédula proyectista</label><input id="rucProy" placeholder="RUC/Cédula"></div>
   </div>
 
   <div class="section-title">2. Ubicación del predio</div>
@@ -341,10 +340,28 @@ function ownerTreatment(){return ownerRecords().length>1?'los señores':'el/la s
 function syncEpSolicitante(){const el=$('epSolicita');if(el.dataset.manual==='1')return;el.value=ownersText()}
 
 function parseSemicolonCSV(text){const rows=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'){if(q&&n==='"'){cell+='"';i++}else q=!q}else if(c===';'&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(cell);cell='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}return rows}
-async function loadProfessionals(){try{const r=await fetch('data/profesionales.csv',{cache:'no-store'});const rows=parseSemicolonCSV((await r.text()).replace(/^\uFEFF/,''));const h=rows.shift().map(x=>x.trim().toLowerCase());const idx=x=>h.indexOf(x);state.professionals=rows.map(r=>({registro:(r[idx('registro municipal')]||'').trim(),nombre:(r[idx('nombre')]||'').replace(/\s+/g,' ').trim(),activo:(r[idx('activo')]||'').trim(),titulo:(r[idx('titulo')]||'').trim(),cedula:(r[idx('# de cedula')]||'').trim()})).filter(p=>p.registro&&p.nombre&&/^s[ií]$/i.test(p.activo)&&/^arquitect[oa]$/i.test(p.titulo)&&p.nombre.toUpperCase()!=='NA').sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));$('proyectistaSelect').innerHTML='<option value="">Seleccione un profesional registrado...</option>'+state.professionals.map((p,i)=>`<option value="${i}">${esc(p.nombre)} · Reg. ${esc(p.registro)}</option>`).join('');$('profStatus').textContent=`${state.professionals.length} profesionales registrados cargados.`}catch(e){$('proyectistaSelect').innerHTML='<option value="">No se pudo cargar la lista</option>';$('profStatus').textContent='Active el ingreso manual.'}}
-function syncProfessional(){if($('proyectistaManualToggle').checked)return;const i=$('proyectistaSelect').value;const p=i===''?null:state.professionals[Number(i)];$('registroMunicipal').value=p?.registro||'';$('rucProy').value=p?.cedula||'';renderReport()}
-function setProfessionalManual(on){$('proyectistaManual').classList.toggle('hidden',!on);$('proyectistaSelect').disabled=on;$('registroMunicipal').readOnly=!on;$('rucProy').readOnly=!on;if(on){const i=$('proyectistaSelect').value;const p=i===''?null:state.professionals[Number(i)];if(!$('proyectistaManual').value)$('proyectistaManual').value=p?.nombre||''}else syncProfessional();renderReport()}
-function professionalName(){if($('proyectistaManualToggle').checked)return v('proyectistaManual');const i=$('proyectistaSelect').value;return i===''?'':(state.professionals[Number(i)]?.nombre||'')}
+function normalizeProfessionalName(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase()}
+async function loadProfessionals(){
+ try{
+  const r=await fetch('data/profesionales.csv',{cache:'no-store'});
+  const rows=parseSemicolonCSV((await r.text()).replace(/^\uFEFF/,''));
+  const h=rows.shift().map(x=>x.trim().toLowerCase());
+  const idx=x=>h.indexOf(x);
+  state.professionals=rows.map(r=>({registro:(r[idx('registro municipal')]||'').trim(),nombre:(r[idx('nombre')]||'').replace(/\s+/g,' ').trim(),activo:(r[idx('activo')]||'').trim(),titulo:(r[idx('titulo')]||'').trim(),cedula:(r[idx('# de cedula')]||'').trim()})).filter(p=>p.nombre&&/^s[ií]$/i.test(p.activo)&&/^arquitect[oa]$/i.test(p.titulo)&&p.nombre.toUpperCase()!=='NA').sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  const dl=$('proyectistaDatalist');
+  dl.innerHTML=state.professionals.map(p=>`<option value="${esc(p.nombre)}" label="${esc(p.cedula||'Profesional registrado')}"></option>`).join('');
+  $('profStatus').textContent=`${state.professionals.length} profesionales registrados cargados. También puede escribir un nombre.`;
+ }catch(e){state.professionals=[];$('proyectistaDatalist').innerHTML='';$('profStatus').textContent='Puede escribir el nombre del proyectista manualmente.'}
+}
+function syncProfessional(){
+ const typed=v('proyectistaSelect');
+ const key=normalizeProfessionalName(typed);
+ const p=state.professionals.find(x=>normalizeProfessionalName(x.nombre)===key)||null;
+ if(p){$('proyectistaSelect').value=p.nombre;$('rucProy').value=p.cedula||$('rucProy').value||'';$('profStatus').textContent='Profesional registrado seleccionado.'}
+ else{$('profStatus').textContent=typed?'Nombre ingresado manualmente. Complete el RUC/Cédula si corresponde.':`${state.professionals.length} profesionales registrados cargados. También puede escribir un nombre.`}
+ renderReport();
+}
+function professionalName(){return v('proyectistaSelect')}
 
 async function loadPit(){try{const r=await fetch('data/iprus_pit_lookup.geojson?v='+Date.now(),{cache:'no-store'});const gj=await r.json(),seen=new Map();(gj.features||[]).forEach(ft=>{const code=String(ft.properties?.codigo_pit||ft.properties?.pit||'').trim();if(code&&!seen.has(code))seen.set(code,{code,properties:ft.properties||{},geometry:ft.geometry})});state.pitItems=[...seen.values()].sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));$('pitSelect').innerHTML='<option value="">Seleccione un PIT...</option>'+state.pitItems.map(x=>`<option>${esc(x.code)}</option>`).join('');$('pitLoadMsg').textContent=`Base PIT cargada: ${state.pitItems.length} códigos.`}catch(e){$('pitSelect').innerHTML='<option>No se pudo cargar PIT</option>'}}
 function selectedPit(){return state.pitItems.find(x=>x.code===v('pitSelect'))}
@@ -450,7 +467,14 @@ En virtud de lo establecido en el artículo 39 de la Ordenanza 016-2023, solicit
 Con sentimientos de estima y consideración.`;
 }
 function snapshot(){const d={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)d[el.id]=el.type==='checkbox'?el.checked:el.value});d.owners=state.owners;d.proxies=state.proxies;d.lots=lotData().map(x=>x.a);return d}
-function applySnapshot(d){document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&d[el.id]!=null){if(el.type==='checkbox')el.checked=!!d[el.id];else el.value=d[el.id]}});if(Array.isArray(d.owners)&&d.owners.length)state.owners=d.owners;if(Array.isArray(d.proxies))state.proxies=d.proxies;renderOwners();renderProxies();setProfessionalManual(!!$('proyectistaManualToggle').checked);updateZones();if(d.catZona)$('catZona').value=d.catZona;syncCatastral();renderLots();if(d.lots)document.querySelectorAll('[data-lot]').forEach((el,i)=>el.value=d.lots[i]??'');renderPit();calc();updateNroButton();renderReport()}
+function applySnapshot(d){
+ const saved=Object.assign({},d||{});
+ if(saved.proyectistaManualToggle && saved.proyectistaManual){saved.proyectistaSelect=saved.proyectistaManual}
+ else if(saved.proyectistaSelect!=null && /^\d+$/.test(String(saved.proyectistaSelect))){const p=state.professionals[Number(saved.proyectistaSelect)];if(p)saved.proyectistaSelect=p.nombre}
+ document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&saved[el.id]!=null){if(el.type==='checkbox')el.checked=!!saved[el.id];else el.value=saved[el.id]}});
+ if(Array.isArray(saved.owners)&&saved.owners.length)state.owners=saved.owners;if(Array.isArray(saved.proxies))state.proxies=saved.proxies;
+ renderOwners();renderProxies();syncProfessional();updateZones();if(saved.catZona)$('catZona').value=saved.catZona;syncCatastral();renderLots();if(saved.lots)document.querySelectorAll('[data-lot]').forEach((el,i)=>el.value=saved.lots[i]??'');renderPit();calc();updateNroButton();renderReport()
+}
 function guardarFormulario(show=true){localStorage.setItem('ALLPA_SUBDIVISION_APROBATORIO_V3',JSON.stringify(snapshot()));if(show)notify('Informe guardado.')}
 function nuevoFormulario(){if(confirm('¿Crear un formulario nuevo?')){localStorage.removeItem('ALLPA_SUBDIVISION_APROBATORIO_V3');location.reload()}}
 function asignarNumero(){const x=prompt('Ingrese el Nro. del Informe Técnico Aprobatorio:',v('ita'));if(x!==null){$('ita').value=x.trim();updateNroButton();renderReport()}}
@@ -462,8 +486,8 @@ function bind(){
  $('catParro').addEventListener('change',updateZones);$('catZona').addEventListener('change',syncCatastral);
  ['catProv','catCant','catSect','catPolg','catPred','claveManual'].forEach(id=>$(id).addEventListener('input',syncCatastral));
  $('claveManualToggle').addEventListener('change',()=>{$('claveManualWrap').classList.toggle('hidden',!$('claveManualToggle').checked);syncCatastral()});
+ $('proyectistaSelect').addEventListener('input',syncProfessional);
  $('proyectistaSelect').addEventListener('change',syncProfessional);
- $('proyectistaManualToggle').addEventListener('change',e=>setProfessionalManual(e.target.checked));
  $('epSolicita').addEventListener('input',()=>{$('epSolicita').dataset.manual='1'});
  $('nLotes').addEventListener('change',renderLots);
  document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>{if(el.id!=='epSolicita')renderReport()}));
