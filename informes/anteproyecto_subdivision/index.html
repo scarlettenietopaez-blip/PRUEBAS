@@ -66,6 +66,26 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 .report-source{position:absolute;left:-99999px;visibility:hidden;width:210mm}
 .map-modal{position:fixed;inset:0;background:#0008;z-index:1000;display:none;place-items:center;padding:20px}.map-modal.open{display:grid}.map-modal-box{width:min(1000px,95vw);background:#fff;border-radius:16px;padding:12px}.map-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:900;color:var(--azul)}#pitMapModalCanvas{height:70vh;border-radius:12px}
 .alert{position:fixed;right:18px;bottom:18px;z-index:1500;max-width:420px;padding:10px 12px;border-radius:10px;background:#fff7e6;border:1px solid #ffe0a3;color:#664500}
+
+.anexos-box{margin-top:14px;padding:14px;border:1px solid #b8cbe0;border-radius:12px;background:#f8fbff}
+.anexos-title{margin:0 0 6px;padding:9px 11px;border-left:4px solid var(--rojo);background:#eef4fa;color:var(--azul);font-weight:900;text-transform:uppercase}
+.anexos-help{margin:0 0 10px;color:var(--muted);font-size:11px}
+.anexos-table-wrap{width:100%;overflow-x:auto}
+.anexos-table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}
+.anexos-table th,.anexos-table td{border:1px solid #b8cbe0;padding:6px;vertical-align:middle}
+.anexos-table th{background:#e5eef7;color:#0b2b4c;font-size:10px;font-weight:900;text-transform:uppercase;text-align:center}
+.anexos-table td:first-child{text-align:center;font-weight:900;color:#0b2b4c}
+.anexos-table input[type="number"],.anexos-table select{width:100%;min-width:0;padding:8px;border:1px solid #c8d6e5;border-radius:8px;background:#fff}
+.anexos-check{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:10px;font-weight:800;text-transform:none}
+.anexos-check input[type="checkbox"]{width:17px;height:17px;margin:0}
+.anexos-planos{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.anexos-planos input[type="number"]{width:58px;flex:0 0 58px;padding:6px;text-align:center}
+.anexos-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.anexos-preview{margin-top:10px;padding:9px 11px;border:1px dashed #9bb3ca;border-radius:9px;background:#fff;color:#17324d;font-size:11px;line-height:1.5}
+.anexos-preview p{margin:0 0 6px}.anexos-preview p:last-child{margin-bottom:0}
+.anexos-remove{background:#c92d43!important;padding:7px 9px;font-size:9px}
+@media(max-width:900px){.anexos-table{min-width:820px;table-layout:auto}}
+
 @page{size:A4;margin:0}
 @media(max-width:1000px){html,body{height:auto;overflow:auto}header{position:relative}main{height:auto;overflow:visible}.grid-main{grid-template-columns:1fr}.project-prof-row,.row,.row3,.kpis,.catastral-info{grid-template-columns:1fr}.catastral-line{grid-template-columns:repeat(4,1fr)}aside{position:relative;top:auto;height:auto;overflow:visible}.tabs{position:relative;top:auto}section.right,.content-scroll{height:auto;overflow:visible}}
 @media print{header,aside,.tabs,.egob-panel,.pdf-toolbar,.no-print{display:none!important}html,body,main,.grid-main,section.right,.content-scroll{height:auto;overflow:visible;margin:0;padding:0;background:#fff}.grid-main{display:block}.tab{display:none!important}#tab-vista{display:block!important}.report-page{margin:0;box-shadow:none;page-break-after:always}.report-page:last-child{page-break-after:auto}}
@@ -289,7 +309,40 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 
   <div class="section-title">8. Recomendaciones y adjuntos</div>
   <div class="field"><label>Recomendaciones adicionales</label><textarea id="recomExtra"></textarea></div>
-  <div class="field"><label>Detalle de adjuntos / carpetas</label><textarea id="adjuntos"></textarea></div>
+
+  <div class="anexos-box" id="anexosBox">
+   <div class="anexos-title">ANEXOS</div>
+   <p class="anexos-help">Agregue una fila por cada carpeta, folder o grupo de fojas que forme parte del expediente.</p>
+   <div class="anexos-table-wrap">
+    <table class="anexos-table">
+     <colgroup>
+      <col style="width:10%">
+      <col style="width:19%">
+      <col style="width:14%">
+      <col style="width:21%">
+      <col style="width:15%">
+      <col style="width:11%">
+      <col style="width:10%">
+     </colgroup>
+     <thead>
+      <tr>
+       <th>Numeración</th>
+       <th>Tipo</th>
+       <th>N.º de fojas</th>
+       <th>Planos incluidos</th>
+       <th>Agregar CDs</th>
+       <th>N.º de CDs</th>
+       <th>Acción</th>
+      </tr>
+     </thead>
+     <tbody id="anexosBody"></tbody>
+    </table>
+   </div>
+   <div class="anexos-actions">
+    <button type="button" class="secondary" onclick="addAnexo()">+ Agregar fila</button>
+   </div>
+   <div id="anexosPreview" class="anexos-preview"></div>
+  </div>
  </div>
 
  <div id="tab-vista" class="tab">
@@ -314,7 +367,7 @@ const SUPABASE_URL='https://lfinvpmobnczgtabtwfs.supabase.co';
 const SUPABASE_KEY='sb_publishable_oARH0ZQa0_d8w_dkYYd1dw_NlWSUn9i';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'allpa-phdu-auth-v1'}});
 let profile=null;
-const state={sideIndex:0,pitItems:[],catastralBase:[],owners:[],proxies:[],professionals:[]};
+const state={sideIndex:0,pitItems:[],catastralBase:[],owners:[],proxies:[],professionals:[],anexos:[]};
 let miniMap=null,modalMap=null;
 const $=id=>document.getElementById(id);
 const v=id=>($(id)?.value||'').trim();
@@ -327,6 +380,75 @@ function notify(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hi
 async function authGuard(){const {data:{session}}=await sb.auth.getSession();if(!session?.user){location.replace('index.html');return false}const {data}=await sb.from('phdu_profiles').select('*').eq('id',session.user.id).single();profile=data||{};return true}
 function technicianName(){return String(profile?.firma_nombre||profile?.nombre_completo||'').trim()}
 function technicianCargo(){return String(profile?.firma_cargo||profile?.cargo||'').trim()}
+
+
+function ensureAnexos(){
+ if(!Array.isArray(state.anexos))state.anexos=[];
+ if(!state.anexos.length)state.anexos.push({tipo:'carpeta',fojas:'',incluyePlanos:false,planos:'',incluyeCds:false,cds:''});
+ state.anexos=state.anexos.map(row=>({
+  tipo:['carpeta','folder','fojas'].includes(String(row?.tipo||'carpeta').toLowerCase())?String(row.tipo).toLowerCase():'carpeta',
+  fojas:row?.fojas==null?'':String(row.fojas),
+  incluyePlanos:!!row?.incluyePlanos,
+  planos:row?.planos==null?'':String(row.planos),
+  incluyeCds:!!row?.incluyeCds,
+  cds:row?.cds==null?'':String(row.cds)
+ }));
+ return state.anexos;
+}
+function anexoTipoNumero(index,tipo){
+ let n=0;const rows=ensureAnexos();
+ for(let i=0;i<=index;i++)if(rows[i]?.tipo===tipo)n++;
+ return n;
+}
+function anexoLinea(row,index,placeholder=true){
+ const f=String(row.fojas||'').trim()||(placeholder?'…':'');
+ const p=String(row.planos||'').trim()||(placeholder?'…':'');
+ const c=String(row.cds||'').trim()||(placeholder?'…':'');
+ let line='';
+ if(row.tipo==='carpeta')line=`Carpeta ${anexoTipoNumero(index,'carpeta')}: ${f} fojas`;
+ else if(row.tipo==='folder')line=`Folder ${anexoTipoNumero(index,'folder')}: ${f} fojas`;
+ else line=`${f} fojas`;
+ if(row.incluyePlanos)line+=` incluido ${p} ${Number(p)===1?'plano':'planos'}`;
+ line+=' en su foliado';
+ if(row.incluyeCds)line+=` + ${c} ${Number(c)===1?'CD':'CDs'}`;
+ return line;
+}
+function anexosHtml(placeholder=true){
+ return ensureAnexos().map((r,i)=>esc(anexoLinea(r,i,placeholder))).join('<br><br>');
+}
+function renderAnexosPreview(){
+ const el=$('anexosPreview');if(!el)return;
+ el.innerHTML=ensureAnexos().map((r,i)=>`<p>${esc(anexoLinea(r,i,true))}</p>`).join('');
+}
+function renderAnexos(){
+ const body=$('anexosBody');if(!body)return;
+ const rows=ensureAnexos();
+ body.innerHTML=rows.map((row,i)=>`<tr>
+  <td>${row.tipo==='carpeta'?`Carpeta ${anexoTipoNumero(i,'carpeta')}`:(row.tipo==='folder'?`Folder ${anexoTipoNumero(i,'folder')}`:'—')}</td>
+  <td><select onchange="updateAnexo(${i},'tipo',this.value)">
+   <option value="carpeta" ${row.tipo==='carpeta'?'selected':''}>Carpeta</option>
+   <option value="folder" ${row.tipo==='folder'?'selected':''}>Folder</option>
+   <option value="fojas" ${row.tipo==='fojas'?'selected':''}>Fojas</option>
+  </select></td>
+  <td><input type="number" min="0" step="1" inputmode="numeric" value="${esc(row.fojas)}" placeholder="Fojas" oninput="updateAnexo(${i},'fojas',this.value)"></td>
+  <td><div class="anexos-planos"><label class="anexos-check"><input type="checkbox" ${row.incluyePlanos?'checked':''} onchange="updateAnexo(${i},'incluyePlanos',this.checked)"> incluido</label><input type="number" min="0" step="1" inputmode="numeric" value="${esc(row.planos)}" placeholder="N.º" ${row.incluyePlanos?'':'disabled'} oninput="updateAnexo(${i},'planos',this.value)"><span>planos</span></div></td>
+  <td><label class="anexos-check"><input type="checkbox" ${row.incluyeCds?'checked':''} onchange="updateAnexo(${i},'incluyeCds',this.checked)"> + CDs</label></td>
+  <td><input type="number" min="0" step="1" inputmode="numeric" value="${esc(row.cds)}" placeholder="CDs" ${row.incluyeCds?'':'disabled'} oninput="updateAnexo(${i},'cds',this.value)"></td>
+  <td style="text-align:center"><button type="button" class="anexos-remove" onclick="removeAnexo(${i})" ${rows.length<=1?'disabled':''}>Quitar</button></td>
+ </tr>`).join('');
+ renderAnexosPreview();
+}
+function updateAnexo(index,field,value){
+ const rows=ensureAnexos();if(!rows[index])return;
+ if(field==='incluyePlanos'||field==='incluyeCds')rows[index][field]=!!value;
+ else rows[index][field]=String(value??'');
+ if(field==='incluyePlanos'&&!value)rows[index].planos='';
+ if(field==='incluyeCds'&&!value)rows[index].cds='';
+ if(field==='tipo'||field==='incluyePlanos'||field==='incluyeCds')renderAnexos();else renderAnexosPreview();
+ renderReport();
+}
+function addAnexo(){ensureAnexos().push({tipo:'carpeta',fojas:'',incluyePlanos:false,planos:'',incluyeCds:false,cds:''});renderAnexos();renderReport()}
+function removeAnexo(index){const rows=ensureAnexos();if(rows.length<=1)return;rows.splice(index,1);renderAnexos();renderReport()}
 
 function sideShow(i){state.sideIndex=(i+2)%2;['widget-identificacion','widget-pit'].forEach((id,j)=>$(id).classList.toggle('active',j===state.sideIndex));document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active',j===state.sideIndex));$('sideTitle').textContent=state.sideIndex===0?'1. Identificación del informe':'2. Detalle del código PIT';if(state.sideIndex===1)setTimeout(initMiniMap,50)}
 function sidePrev(){sideShow(state.sideIndex-1)}function sideNext(){sideShow(state.sideIndex+1)}
@@ -398,7 +520,47 @@ function lotCountText(n){const w={2:'dos',3:'tres',4:'cuatro',5:'cinco',6:'seis'
 function areaTable(){const ip=num('areaIprus'),g=num('areaGrav'),a=num('areaAfectada'),p=num('areaAfectadaProp'),l=lotData().reduce((x,y)=>x+y.a,0),u=ip-a-p;return`<table><tr><th>DESCRIPCIÓN</th><th>ÁREA</th><th>U</th><th>PORCENTAJE</th></tr><tr><td>Área Total del Lote (gravamen)</td><td>${fmt(g)}</td><td>m²</td><td>${pct(g,ip)}</td></tr><tr><td>Área Total del Lote (IPRUS)</td><td>${fmt(ip)}</td><td>m²</td><td>100.00%</td></tr><tr><td>Área útil de lotes</td><td>${fmt(l)}</td><td>m²</td><td>-</td></tr><tr><td>Área de afectación vial</td><td>${fmt(a)}</td><td>m²</td><td>${pct(a,ip)}</td></tr><tr><td>Área de afectación vial propuesta</td><td>${fmt(p)}</td><td>m²</td><td>${pct(p,ip)}</td></tr><tr><td>Área Útil Urbanizable</td><td>${fmt(u)}</td><td>m²</td><td>${pct(u,ip)}</td></tr><tr><td>COS PB</td><td>${esc(pitVal('cos_planta_baja','cos_pb'))}</td><td>%</td><td>-</td></tr><tr><td>COS Total</td><td>${esc(pitVal('cos_total'))}</td><td>%</td><td>-</td></tr><tr><td>Densidad Bruta</td><td>${esc(v('densBruta'))}</td><td>hab/ha</td><td>-</td></tr><tr><td>Densidad Neta</td><td>${esc(v('densNeta'))}</td><td>hab/ha</td><td>-</td></tr></table>`}
 
 function makeReportPage(){const p=document.createElement('div');p.className='report-page';p.innerHTML='<img class="report-page-bg" src="assets/fondo_institucional.png" alt=""><div class="report-page-inner"></div>';return p}
-function paginateReport(html){const report=$('report'),src=$('reportSource');src.innerHTML=`<div class="report-page"><div class="report-page-inner">${html}</div></div>`;const source=src.querySelector('.report-page-inner');report.innerHTML='';let page=makeReportPage(),inner=page.querySelector('.report-page-inner');report.appendChild(page);const max=(297-50.8)*(96/25.4);[...source.children].forEach(node=>{const c=node.cloneNode(true);inner.appendChild(c);if(inner.scrollHeight>max&&inner.children.length>1){inner.removeChild(c);page=makeReportPage();inner=page.querySelector('.report-page-inner');report.appendChild(page);inner.appendChild(c)}});src.innerHTML=''}
+function paginateReport(html){
+ const report=$('report'),src=$('reportSource');
+ src.innerHTML=`<div class="report-page"><div class="report-page-inner">${html}</div></div>`;
+ const source=src.querySelector('.report-page-inner');
+ report.innerHTML='';
+ let page=makeReportPage(),inner=page.querySelector('.report-page-inner');
+ report.appendChild(page);
+ const maxPagePx=(297*96/25.4)+2;
+ const nodes=[...source.children];
+
+ function newPage(){
+  page=makeReportPage();
+  inner=page.querySelector('.report-page-inner');
+  report.appendChild(page);
+ }
+
+ nodes.forEach((node,index)=>{
+  const c=node.cloneNode(true);
+  inner.appendChild(c);
+
+  if(inner.scrollHeight>maxPagePx && inner.children.length>1){
+   inner.removeChild(c);
+   newPage();
+   inner.appendChild(c);
+  }
+
+  /* Evita dejar un título solo al final de la hoja. */
+  if(/^H[1-3]$/.test(c.tagName) && index<nodes.length-1){
+   const next=nodes[index+1].cloneNode(true);
+   inner.appendChild(next);
+   const orphan=inner.scrollHeight>maxPagePx;
+   inner.removeChild(next);
+   if(orphan && inner.children.length>1){
+    inner.removeChild(c);
+    newPage();
+    inner.appendChild(c);
+   }
+  }
+ });
+ src.innerHTML='';
+}
 
 function renderReport(){
  calc();
@@ -460,7 +622,7 @@ function renderReport(){
  <h3>13. CONCLUSIÓN</h3>
  <p>De conformidad con el artículo 39 de la Ordenanza 016-2023, se emite <b>INFORME TÉCNICO FAVORABLE</b> para revisión y aprobación de Subdivisión Predial de dos a diez lotes con obras, denominado "${esc(v('proyectoNombre'))}", en el inmueble ubicado en la calle ${esc(v('direccion'))}, barrio ${esc(v('barrio'))}, Zona de planeamiento ${esc(pit)}, parroquia ${esc(par)} de la ciudad de Riobamba, de propiedad de ${esc(t)} ${esc(owners)} del predio con clave catastral ${esc(v('catClave'))}. En tal virtud, se solicita muy comedidamente se sirva revisar la documentación anexa y de considerarlo procedente, disponer la continuación del trámite conforme a la normativa vigente.</p>
  <p><b><i>El presente informe técnico está emitido con base en los documentos detallados en los antecedentes, siendo la veracidad de los mismos, responsabilidad de quien los suscribe.</i></b></p>
- <p><b>${esc(technicianName())}</b><br>${esc(technicianCargo())}</p><p><u>Adjunto:</u><br>${nl(v('adjuntos'))}</p>`;
+ <p><b>${esc(technicianName())}</b><br>${esc(technicianCargo())}</p><p><u>Adjunto:</u><br>${anexosHtml(true)}</p>`;
  paginateReport(reportHtml);
  $('egobText').textContent=`De mi consideración
 
@@ -470,14 +632,14 @@ En virtud de lo establecido en el artículo 39 de la Ordenanza 016-2023, solicit
 
 Con sentimientos de estima y consideración.`;
 }
-function snapshot(){const d={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)d[el.id]=el.type==='checkbox'?el.checked:el.value});d.owners=state.owners;d.proxies=state.proxies;d.lots=lotData().map(x=>x.a);return d}
+function snapshot(){const d={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)d[el.id]=el.type==='checkbox'?el.checked:el.value});d.owners=state.owners;d.proxies=state.proxies;d.lots=lotData().map(x=>x.a);d.anexos=ensureAnexos().map(x=>({...x}));return d}
 function applySnapshot(d){
  const saved=Object.assign({},d||{});
  if(saved.proyectistaManualToggle && saved.proyectistaManual){saved.proyectistaSelect=saved.proyectistaManual}
  else if(saved.proyectistaSelect!=null && /^\d+$/.test(String(saved.proyectistaSelect))){const p=state.professionals[Number(saved.proyectistaSelect)];if(p)saved.proyectistaSelect=p.nombre}
  document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&saved[el.id]!=null){if(el.type==='checkbox')el.checked=!!saved[el.id];else el.value=saved[el.id]}});
- if(Array.isArray(saved.owners)&&saved.owners.length)state.owners=saved.owners;if(Array.isArray(saved.proxies))state.proxies=saved.proxies;
- renderOwners();renderProxies();syncProfessional();updateZones();if(saved.catZona)$('catZona').value=saved.catZona;syncCatastral();renderLots();if(saved.lots)document.querySelectorAll('[data-lot]').forEach((el,i)=>el.value=saved.lots[i]??'');renderPit();calc();updateNroButton();renderReport()
+ if(Array.isArray(saved.owners)&&saved.owners.length)state.owners=saved.owners;if(Array.isArray(saved.proxies))state.proxies=saved.proxies;if(Array.isArray(saved.anexos)&&saved.anexos.length)state.anexos=saved.anexos;
+ renderOwners();renderProxies();renderAnexos();syncProfessional();updateZones();if(saved.catZona)$('catZona').value=saved.catZona;syncCatastral();renderLots();if(saved.lots)document.querySelectorAll('[data-lot]').forEach((el,i)=>el.value=saved.lots[i]??'');renderPit();calc();updateNroButton();renderReport()
 }
 function guardarFormulario(show=true){localStorage.setItem('ALLPA_SUBDIVISION_APROBATORIO_V3',JSON.stringify(snapshot()));if(show)notify('Informe guardado.')}
 function nuevoFormulario(){if(confirm('¿Crear un formulario nuevo?')){localStorage.removeItem('ALLPA_SUBDIVISION_APROBATORIO_V3');location.reload()}}
@@ -498,7 +660,7 @@ function bind(){
 }
 async function init(){
  try{await authGuard()}catch(e){}
- state.owners=[{nombre:'',doc:''}];renderOwners();renderProxies();syncEpSolicitante();
+ state.owners=[{nombre:'',doc:''}];renderOwners();renderProxies();ensureAnexos();renderAnexos();syncEpSolicitante();
  for(let i=2;i<=10;i++)$('nLotes').insertAdjacentHTML('beforeend',`<option>${i}</option>`);
  $('fechaEmision').value=new Date().toISOString().slice(0,10);
  bind();
