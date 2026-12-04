@@ -28,18 +28,18 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
 .header-tool.nro{background:#fff;color:#0a4c73;min-width:88px}
 main{height:calc(100vh - 68px);padding:12px 14px;overflow:hidden}
 .grid-main{height:100%;display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px}
-aside{height:100%;overflow:hidden;display:flex;flex-direction:column}
+aside{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;scrollbar-gutter:stable}
 .card{background:#fff;border:1px solid var(--linea);border-radius:12px;box-shadow:var(--sombra);padding:14px}
 .side-nav{display:grid;grid-template-columns:38px 1fr 38px;gap:8px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #d2deea;border-radius:14px;background:#fff}
 .side-nav button{width:36px;height:34px;padding:0;background:#e8f0f7;color:#0b2b4c;font-size:19px}
 .side-title{text-align:center;color:#0b2b4c;font-size:10px;font-weight:900;text-transform:uppercase}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:4px}.dot{width:7px;height:7px;border-radius:50%;background:#b7c7d5}.dot.active{width:19px;border-radius:999px;background:var(--rojo)}
-.side-widget{display:none;min-height:0;overflow:auto}.side-widget.active{display:block}
+.side-widget{display:none;min-height:0;overflow:visible}.side-widget.active{display:block}
 .side-widget h2,.tab h2{font-size:15px;color:var(--azul);text-transform:uppercase;margin:0 0 12px}
 section.right{height:100%;min-width:0;display:flex;flex-direction:column}
 .tabs{display:flex;gap:8px;flex:0 0 auto;margin-bottom:10px;padding:7px 8px 9px;border-radius:18px;background:#edf3f7}
 .tab-btn{opacity:.68;border-bottom:4px solid transparent}.tab-btn.active{opacity:1;background:var(--azul3);border-bottom-color:#d91f3d}
-.content-scroll{flex:1;min-height:0;overflow:auto;padding-right:5px;padding-bottom:24px}
+.content-scroll{flex:1;min-height:0;overflow-y:scroll;overflow-x:auto;padding-right:8px;padding-bottom:24px;scrollbar-gutter:stable}
 .tab{display:none}.tab.active{display:block}
 .section-title{background:#f8fafc;border-left:4px solid var(--rojo);padding:9px 12px;margin:16px 0 10px;font-weight:900;color:var(--azul);text-transform:uppercase}
 label{display:block;margin-bottom:5px;font-size:10px;font-weight:800;color:#344054;text-transform:uppercase}
@@ -61,9 +61,9 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 .report-page-inner *{font-family:Arial,sans-serif!important;font-size:12pt!important}
 .report-page-inner h2{border-bottom:1px solid #333;padding-bottom:3pt}
 .report-page-inner h2,.report-page-inner h3{font-weight:700;margin:10pt 0 5pt}
-.report-page-inner p{text-align:justify;margin:0 0 8pt}
+.report-page-inner p{text-align:justify;margin:0 0 8pt;orphans:2;widows:2}
 .report-page-inner table{width:100%;border-collapse:collapse}
-.report-page-inner th,.report-page-inner td{border:1px solid #777;padding:4pt}
+.report-page-inner th,.report-page-inner td{border:1px solid #777;padding:4pt;vertical-align:top}.report-page-inner tr{break-inside:avoid;page-break-inside:avoid}
 .report-meta{text-align:right;font-weight:700}
 .zone-planning-table{table-layout:fixed;width:100%}
 .zone-planning-table col.label-col{width:33%}
@@ -149,13 +149,12 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
   <div class="project-prof-row" style="margin-top:12px">
    <div class="field">
     <label>Proyectista</label>
-    <select id="proyectistaSelect"><option value="">Cargando profesionales...</option></select>
-    <label class="inline-check" style="margin-top:7px"><input type="checkbox" id="proyectistaManualToggle"> Ingresar proyectista manualmente</label>
-    <input id="proyectistaManual" class="hidden" placeholder="Nombre completo" style="margin-top:7px">
+    <input id="proyectista" list="proyectistasList" placeholder="Escriba o seleccione un profesional">
+    <datalist id="proyectistasList"></datalist>
     <div id="profStatus" class="mini"></div>
    </div>
-   <div class="field"><label>Registro Municipal</label><input id="registroMunicipal" readonly></div>
-   <div class="field"><label>RUC/Cédula proyectista</label><input id="rucProy" readonly></div>
+   <div class="field"><label>Registro Municipal</label><input id="registroMunicipal"></div>
+   <div class="field"><label>RUC/Cédula proyectista</label><input id="rucProy"></div>
   </div>
 
   <div class="section-title">2. Ubicación del predio</div>
@@ -236,7 +235,14 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 
   <div class="section-title">8. Recomendaciones y adjuntos</div>
   <div class="field"><label>Recomendaciones adicionales</label><textarea id="recomExtra"></textarea></div>
-  <div class="field"><label>Detalle de adjuntos / carpetas</label><textarea id="adjuntos"></textarea></div>
+  <div class="field">
+   <label>Adjuntos / carpetas físicas</label>
+   <table class="form-table">
+    <thead><tr><th>Carpeta</th><th>Detalle</th><th>Acción</th></tr></thead>
+    <tbody id="attachmentsBody"></tbody>
+   </table>
+   <div class="party-actions"><button type="button" onclick="addAttachment()">Agregar carpeta</button></div>
+  </div>
  </div>
 
  <div id="tab-vista" class="tab">
@@ -258,7 +264,7 @@ const SUPABASE_KEY='sb_publishable_oARH0ZQa0_d8w_dkYYd1dw_NlWSUn9i';
 const TEMPLATE_URL='data/anteproyecto_subdivision_plantilla.csv';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'allpa-phdu-auth-v1'}});
 let profile=null;
-const state={sideIndex:0,pitItems:[],catastralBase:[],owners:[],proxies:[],professionals:[],templateRows:[]};
+const state={sideIndex:0,pitItems:[],catastralBase:[],owners:[],proxies:[],professionals:[],templateRows:[],attachments:[]};
 let miniMap=null,modalMap=null;
 const $=id=>document.getElementById(id);
 const v=id=>($(id)?.value||'').trim();
@@ -286,6 +292,35 @@ function ownerRecords(){return state.owners.filter(x=>x.nombre.trim())}
 function ownersText(){return ownerRecords().map(x=>x.nombre.trim()).join(', ').replace(/, ([^,]*)$/,' y $1')}
 function ownerTreatment(){return ownerRecords().length>1?'los señores':'el/la señor/a'}
 function syncEpSolicitante(){const el=$('epSolicita');if(el.dataset.manual==='1')return;el.value=ownersText()}
+function addAttachment(detail=''){
+  state.attachments.push({detail});
+  renderAttachments();
+  renderReport();
+}
+function removeAttachment(i){
+  state.attachments.splice(i,1);
+  if(!state.attachments.length)state.attachments=[{detail:''}];
+  renderAttachments();
+  renderReport();
+}
+function renderAttachments(){
+  if(!$('attachmentsBody'))return;
+  $('attachmentsBody').innerHTML=state.attachments.map((a,i)=>`<tr>
+    <td style="width:110px"><b>Carpeta ${i+1}</b></td>
+    <td><input data-attachment="${i}" value="${esc(a.detail||'')}" placeholder="Ej.: con 62 fojas incluido en su foliado 2 planos + 1 CD"></td>
+    <td style="width:90px"><button class="party-remove" type="button" onclick="removeAttachment(${i})">Quitar</button></td>
+  </tr>`).join('');
+  document.querySelectorAll('[data-attachment]').forEach(el=>el.addEventListener('input',()=>{
+    state.attachments[Number(el.dataset.attachment)].detail=el.value;
+    renderReport();
+  }));
+}
+function attachmentsHtml(){
+  const rows=state.attachments.filter(x=>String(x.detail||'').trim());
+  if(!rows.length)return '<p><u>Adjunto:</u></p>';
+  return `<p><u>Adjunto:</u><br>${rows.map((x,i)=>`Carpeta ${i+1}: ${esc(x.detail)}`).join('<br>')}</p>`;
+}
+
 
 function parseSemicolonCSV(text){
   const rows=[];let row=[],cell='',q=false;
@@ -318,10 +353,36 @@ async function loadTemplate(){
     notify('No se pudo cargar la plantilla CSV del informe.');
   }
 }
-async function loadProfessionals(){try{const r=await fetch('data/profesionales.csv',{cache:'no-store'});const rows=parseSemicolonCSV((await r.text()).replace(/^\uFEFF/,''));const h=rows.shift().map(x=>x.trim().toLowerCase());const idx=x=>h.indexOf(x);state.professionals=rows.map(r=>({registro:(r[idx('registro municipal')]||'').trim(),nombre:(r[idx('nombre')]||'').replace(/\s+/g,' ').trim(),activo:(r[idx('activo')]||'').trim(),titulo:(r[idx('titulo')]||'').trim(),cedula:(r[idx('# de cedula')]||'').trim()})).filter(p=>p.registro&&p.nombre&&/^s[ií]$/i.test(p.activo)&&/^arquitect[oa]$/i.test(p.titulo)&&p.nombre.toUpperCase()!=='NA').sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));$('proyectistaSelect').innerHTML='<option value="">Seleccione un profesional registrado...</option>'+state.professionals.map((p,i)=>`<option value="${i}">${esc(p.nombre)} · Reg. ${esc(p.registro)}</option>`).join('');$('profStatus').textContent=`${state.professionals.length} profesionales registrados cargados.`}catch(e){$('proyectistaSelect').innerHTML='<option value="">No se pudo cargar la lista</option>';$('profStatus').textContent='Active el ingreso manual.'}}
-function syncProfessional(){if($('proyectistaManualToggle').checked)return;const i=$('proyectistaSelect').value;const p=i===''?null:state.professionals[Number(i)];$('registroMunicipal').value=p?.registro||'';$('rucProy').value=p?.cedula||'';renderReport()}
-function setProfessionalManual(on){$('proyectistaManual').classList.toggle('hidden',!on);$('proyectistaSelect').disabled=on;$('registroMunicipal').readOnly=!on;$('rucProy').readOnly=!on;if(on){const i=$('proyectistaSelect').value;const p=i===''?null:state.professionals[Number(i)];if(!$('proyectistaManual').value)$('proyectistaManual').value=p?.nombre||''}else syncProfessional();renderReport()}
-function professionalName(){if($('proyectistaManualToggle').checked)return v('proyectistaManual');const i=$('proyectistaSelect').value;return i===''?'':(state.professionals[Number(i)]?.nombre||'')}
+async function loadProfessionals(){
+  try{
+    const r=await fetch('data/profesionales.csv',{cache:'no-store'});
+    const rows=parseSemicolonCSV((await r.text()).replace(/^\uFEFF/,''));
+    const h=rows.shift().map(x=>x.trim().toLowerCase()),idx=x=>h.indexOf(x);
+    state.professionals=rows.map(r=>({
+      registro:(r[idx('registro municipal')]||'').trim(),
+      nombre:(r[idx('nombre')]||'').replace(/\s+/g,' ').trim(),
+      activo:(r[idx('activo')]||'').trim(),
+      titulo:(r[idx('titulo')]||'').trim(),
+      cedula:(r[idx('# de cedula')]||'').trim()
+    })).filter(p=>p.registro&&p.nombre&&/^s[ií]$/i.test(p.activo)&&/^arquitect[oa]$/i.test(p.titulo)&&p.nombre.toUpperCase()!=='NA')
+      .sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+    $('proyectistasList').innerHTML=state.professionals.map(p=>`<option value="${esc(p.nombre)}"></option>`).join('');
+    $('profStatus').textContent=`${state.professionals.length} profesionales registrados cargados. El nombre puede editarse.`;
+  }catch(e){
+    $('proyectistasList').innerHTML='';
+    $('profStatus').textContent='Puede ingresar el proyectista directamente.';
+  }
+}
+function syncProfessional(){
+  const name=v('proyectista').toLocaleLowerCase('es');
+  const p=state.professionals.find(x=>x.nombre.toLocaleLowerCase('es')===name);
+  if(p){
+    $('registroMunicipal').value=p.registro||'';
+    $('rucProy').value=p.cedula||'';
+  }
+  renderReport();
+}
+function professionalName(){return v('proyectista')}
 
 async function loadPit(){try{const r=await fetch('data/iprus_pit_lookup.geojson?v='+Date.now(),{cache:'no-store'});const gj=await r.json(),seen=new Map();(gj.features||[]).forEach(ft=>{const code=String(ft.properties?.codigo_pit||ft.properties?.pit||'').trim();if(code&&!seen.has(code))seen.set(code,{code,properties:ft.properties||{},geometry:ft.geometry})});state.pitItems=[...seen.values()].sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));$('pitSelect').innerHTML='<option value="">Seleccione un PIT...</option>'+state.pitItems.map(x=>`<option>${esc(x.code)}</option>`).join('');$('pitLoadMsg').textContent=`Base PIT cargada: ${state.pitItems.length} códigos.`}catch(e){$('pitSelect').innerHTML='<option>No se pudo cargar PIT</option>'}}
 function selectedPit(){return state.pitItems.find(x=>x.code===v('pitSelect'))}
@@ -391,7 +452,7 @@ function templateContext(){
     DATOS_MEMORIA:v('memoria'),VERDE_EXTRA:v('verdeExtra'),RECOMENDACIONES_EXTRA:v('recomExtra'),
     TABLA_ZONA:zoneTable(),TABLA_LOTES:lotTable(),TABLA_AREAS:areaTable(),
     BLOQUE_FIRMA:`<div class="signature-block"><b>${esc(technicianName())}</b><br><b>${esc(technicianCargo())}</b></div>`,
-    BLOQUE_ADJUNTOS:`<p><u>Adjunto:</u><br>${nl(v('adjuntos'))}</p>`
+    BLOQUE_ADJUNTOS:attachmentsHtml()
   }
 }
 const RAW_HTML_TOKENS=new Set(['TABLA_ZONA','TABLA_LOTES','TABLA_AREAS','BLOQUE_FIRMA','BLOQUE_ADJUNTOS']);
@@ -410,20 +471,98 @@ function renderDestination(destino,plain=false){
   return rows.map(x=>applyTemplate(x.contenido,plain)).join(plain?'\n\n':'\n');
 }
 
-function makeReportPage(){const p=document.createElement('div');p.className='report-page';p.innerHTML='<img class="report-page-bg" src="assets/fondo_institucional.png" alt=""><div class="report-page-inner"></div>';return p}
+function makeReportPage(){
+  const p=document.createElement('div');
+  p.className='report-page';
+  p.innerHTML='<img class="report-page-bg" src="assets/fondo_institucional.png" alt=""><div class="report-page-inner"></div>';
+  return p
+}
+function newReportPage(report){
+  const page=makeReportPage(),inner=page.querySelector('.report-page-inner');
+  report.appendChild(page);
+  return inner;
+}
+function reportMaxHeight(){return (297-50.8)*(96/25.4)}
+function fits(inner,max){return inner.scrollHeight<=max+1}
+
+function splitParagraphToPages(node,report,inner,max){
+  const html=node.innerHTML;
+  const tokens=html.includes('<br') ? html.split(/(<br\s*\/?>)/i) : html.split(/(\s+)/);
+  let current=node.cloneNode(false),buffer='';
+  inner.appendChild(current);
+  for(const token of tokens){
+    buffer+=token;
+    current.innerHTML=buffer;
+    if(!fits(inner,max)){
+      buffer=buffer.slice(0,-token.length);
+      current.innerHTML=buffer;
+      if(!buffer.trim())current.remove();
+      inner=newReportPage(report);
+      current=node.cloneNode(false);
+      buffer=token.replace(/^\s+/,'');
+      current.innerHTML=buffer;
+      inner.appendChild(current);
+    }
+  }
+  return inner;
+}
+function splitTableToPages(table,report,inner,max){
+  const rows=[...table.rows];
+  if(!rows.length){inner.appendChild(table.cloneNode(true));return inner}
+  const headerRows=[];
+  for(const r of rows){
+    if(r.parentElement?.tagName==='THEAD' || (headerRows.length===0 && [...r.cells].every(c=>c.tagName==='TH'))) headerRows.push(r);
+    else break;
+  }
+  const bodyRows=rows.slice(headerRows.length);
+  const makeTable=()=>{
+    const t=table.cloneNode(false);
+    headerRows.forEach(r=>t.appendChild(r.cloneNode(true)));
+    return t;
+  };
+  let t=makeTable();inner.appendChild(t);
+  for(const row of bodyRows){
+    const clone=row.cloneNode(true);t.appendChild(clone);
+    if(!fits(inner,max) && t.rows.length>headerRows.length+1){
+      t.removeChild(clone);
+      inner=newReportPage(report);
+      t=makeTable();inner.appendChild(t);t.appendChild(clone);
+    }
+  }
+  return inner;
+}
 function paginateReport(html){
   const report=$('report'),src=$('reportSource');
   src.innerHTML=`<div class="report-page"><div class="report-page-inner">${html}</div></div>`;
-  const source=src.querySelector('.report-page-inner');report.innerHTML='';
-  let page=makeReportPage(),inner=page.querySelector('.report-page-inner');report.appendChild(page);
-  const max=(297-50.8)*(96/25.4);
+  const source=src.querySelector('.report-page-inner');
+  report.innerHTML='';
+  const max=reportMaxHeight();
+  let inner=newReportPage(report);
+
   [...source.children].forEach(node=>{
-    const c=node.cloneNode(true);inner.appendChild(c);
-    if(inner.scrollHeight>max&&inner.children.length>1){
-      inner.removeChild(c);page=makeReportPage();inner=page.querySelector('.report-page-inner');report.appendChild(page);inner.appendChild(c)
+    const clone=node.cloneNode(true);
+    inner.appendChild(clone);
+    if(fits(inner,max))return;
+
+    inner.removeChild(clone);
+
+    if(node.tagName==='TABLE'){
+      inner=splitTableToPages(node,report,inner,max);
+      return;
     }
+    if(['P','DIV'].includes(node.tagName) && node.textContent.trim().length>80){
+      inner=splitParagraphToPages(node,report,inner,max);
+      return;
+    }
+    inner=newReportPage(report);
+    inner.appendChild(clone);
   });
-  src.innerHTML=''
+
+  [...report.querySelectorAll('.report-page')].forEach((p,i)=>{
+    const inn=p.querySelector('.report-page-inner');
+    if(i>0 && !inn.textContent.trim() && !inn.querySelector('table,img'))p.remove();
+  });
+  src.innerHTML='';
 }
 function renderReport(){
   calc();
@@ -432,8 +571,8 @@ function renderReport(){
   $('egobText').textContent=renderDestination('egob',true)
 }
 
-function snapshot(){const d={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)d[el.id]=el.type==='checkbox'?el.checked:el.value});d.owners=state.owners;d.proxies=state.proxies;d.lots=lotData().map(x=>x.a);return d}
-function applySnapshot(d){document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&d[el.id]!=null){if(el.type==='checkbox')el.checked=!!d[el.id];else el.value=d[el.id]}});if(Array.isArray(d.owners)&&d.owners.length)state.owners=d.owners;if(Array.isArray(d.proxies))state.proxies=d.proxies;renderOwners();renderProxies();setProfessionalManual(!!$('proyectistaManualToggle').checked);updateZones();if(d.catZona)$('catZona').value=d.catZona;syncCatastral();renderLots();if(d.lots)document.querySelectorAll('[data-lot]').forEach((el,i)=>el.value=d.lots[i]??'');renderPit();calc();updateNroButton();renderReport()}
+function snapshot(){const d={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)d[el.id]=el.type==='checkbox'?el.checked:el.value});d.owners=state.owners;d.proxies=state.proxies;d.attachments=state.attachments;d.lots=lotData().map(x=>x.a);return d}
+function applySnapshot(d){document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&d[el.id]!=null){if(el.type==='checkbox')el.checked=!!d[el.id];else el.value=d[el.id]}});if(Array.isArray(d.owners)&&d.owners.length)state.owners=d.owners;if(Array.isArray(d.proxies))state.proxies=d.proxies;if(Array.isArray(d.attachments))state.attachments=d.attachments;renderOwners();renderProxies();renderAttachments();updateZones();if(d.catZona)$('catZona').value=d.catZona;syncCatastral();renderLots();if(d.lots)document.querySelectorAll('[data-lot]').forEach((el,i)=>el.value=d.lots[i]??'');renderPit();calc();updateNroButton();renderReport()}
 function guardarFormulario(show=true){localStorage.setItem('ALLPA_SUBDIVISION_APROBATORIO_V4_CSV',JSON.stringify(snapshot()));if(show)notify('Informe guardado.')}
 function nuevoFormulario(){if(confirm('¿Crear un formulario nuevo?')){localStorage.removeItem('ALLPA_SUBDIVISION_APROBATORIO_V4_CSV');location.reload()}}
 function asignarNumero(){const x=prompt('Ingrese el Nro. del Informe Técnico Aprobatorio:',v('ita'));if(x!==null){$('ita').value=x.trim();updateNroButton();renderReport()}}
@@ -445,15 +584,14 @@ function bind(){
  $('catParro').addEventListener('change',updateZones);$('catZona').addEventListener('change',syncCatastral);
  ['catProv','catCant','catSect','catPolg','catPred','claveManual'].forEach(id=>$(id).addEventListener('input',syncCatastral));
  $('claveManualToggle').addEventListener('change',()=>{$('claveManualWrap').classList.toggle('hidden',!$('claveManualToggle').checked);syncCatastral()});
- $('proyectistaSelect').addEventListener('change',syncProfessional);
- $('proyectistaManualToggle').addEventListener('change',e=>setProfessionalManual(e.target.checked));
+ $('proyectista').addEventListener('input',syncProfessional);
  $('epSolicita').addEventListener('input',()=>{$('epSolicita').dataset.manual='1'});
  $('nLotes').addEventListener('change',renderLots);
  document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>{if(el.id!=='epSolicita')renderReport()}));
 }
 async function init(){
  try{await authGuard()}catch(e){}
- state.owners=[{nombre:'',doc:''}];renderOwners();renderProxies();syncEpSolicitante();
+ state.owners=[{nombre:'',doc:''}];state.attachments=[{detail:''}];renderOwners();renderProxies();renderAttachments();syncEpSolicitante();
  for(let i=2;i<=10;i++)$('nLotes').insertAdjacentHTML('beforeend',`<option>${i}</option>`);
  $('fechaEmision').value=new Date().toISOString().slice(0,10);
  bind();
