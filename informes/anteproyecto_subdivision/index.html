@@ -8,23 +8,16 @@
 <link rel="shortcut icon" type="image/png" href="assets/logo-allpa-20264.png?v=1">
 <link rel="apple-touch-icon" href="assets/logo-allpa-20264.png?v=1">
 <title>ALLPA - Anteproyecto de Subdivisión Predial</title>
-<!-- ALLPA · Anteproyecto de Subdivisión · Ajustes 2026-12-03 v2 · scroll + proyectista unificado -->
-<!-- ALLPA Anteproyecto de Subdivisión · V2026.12.02.2 -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--azul:#17324d;--azul2:#0d4f77;--azul3:#0b4266;--rojo:#b5162b;--gris:#f3f5f8;--linea:#d8dee8;--texto:#243142;--muted:#667085;--verde:#186044;--sombra:0 8px 22px rgba(17,37,61,.09)}
 *{box-sizing:border-box}
-html{margin:0;min-height:100%;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable;background:var(--gris)}
-body{margin:0;min-height:100%;overflow:visible;font-family:"Segoe UI",Arial,sans-serif;background:var(--gris);color:var(--texto)}
-html::-webkit-scrollbar{width:12px}
-html::-webkit-scrollbar-track{background:#e7edf3}
-html::-webkit-scrollbar-thumb{background:#8799aa;border:2px solid #e7edf3;border-radius:999px}
-html::-webkit-scrollbar-thumb:hover{background:#667b8e}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;background:var(--gris);color:var(--texto)}
 button{border:0;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer;background:var(--azul2);color:#fff;text-transform:uppercase}
 button.secondary{background:#e8eef5;color:var(--azul)}
-header{position:sticky;top:0;z-index:1000;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:linear-gradient(90deg,#072e52,#42192d);color:#fff;box-shadow:var(--sombra)}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:linear-gradient(90deg,#072e52,#42192d);color:#fff;box-shadow:var(--sombra)}
 .header-left,.header-tools{display:flex;align-items:center;gap:9px;min-width:0}
 .home-btn{width:42px;height:42px;padding:0;background:#fff;color:#0b2b4c;font-size:20px}
 .project-pill{max-width:min(55vw,700px);padding:9px 14px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff35;font-size:11px;font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -33,9 +26,9 @@ header{position:sticky;top:0;z-index:1000;height:68px;display:flex;align-items:c
 .header-tool{height:42px;min-width:42px;padding:0 11px;border:1px solid #ffffff55;background:#0b5a83}
 .header-tool.icon{font-size:22px}
 .header-tool.nro{background:#fff;color:#0a4c73;min-width:88px}
-main{min-height:calc(100vh - 68px);height:auto;padding:12px 14px;overflow:visible}
-.grid-main{min-height:calc(100vh - 92px);height:auto;display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;align-items:start}
-aside{position:sticky;top:80px;height:calc(100vh - 94px);overflow:hidden;display:flex;flex-direction:column}
+main{height:calc(100vh - 68px);padding:12px 14px;overflow:hidden}
+.grid-main{height:100%;display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px}
+aside{height:100%;overflow:hidden;display:flex;flex-direction:column}
 .card{background:#fff;border:1px solid var(--linea);border-radius:12px;box-shadow:var(--sombra);padding:14px}
 .side-nav{display:grid;grid-template-columns:38px 1fr 38px;gap:8px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #d2deea;border-radius:14px;background:#fff}
 .side-nav button{width:36px;height:34px;padding:0;background:#e8f0f7;color:#0b2b4c;font-size:19px}
@@ -43,10 +36,10 @@ aside{position:sticky;top:80px;height:calc(100vh - 94px);overflow:hidden;display
 .dots{display:flex;justify-content:center;gap:6px;margin-top:4px}.dot{width:7px;height:7px;border-radius:50%;background:#b7c7d5}.dot.active{width:19px;border-radius:999px;background:var(--rojo)}
 .side-widget{display:none;min-height:0;overflow:auto}.side-widget.active{display:block}
 .side-widget h2,.tab h2{font-size:15px;color:var(--azul);text-transform:uppercase;margin:0 0 12px}
-section.right{height:auto;min-height:calc(100vh - 94px);min-width:0;display:block}
-.tabs{position:sticky;top:80px;z-index:100;display:flex;gap:8px;margin-bottom:10px;padding:7px 8px 9px;border-radius:18px;background:#edf3f7}
+section.right{height:100%;min-width:0;display:flex;flex-direction:column}
+.tabs{display:flex;gap:8px;flex:0 0 auto;margin-bottom:10px;padding:7px 8px 9px;border-radius:18px;background:#edf3f7}
 .tab-btn{opacity:.68;border-bottom:4px solid transparent}.tab-btn.active{opacity:1;background:var(--azul3);border-bottom-color:#d91f3d}
-.content-scroll{height:auto;min-height:0;overflow:visible;padding-right:8px;padding-bottom:24px}
+.content-scroll{flex:1;min-height:0;overflow:auto;padding-right:5px;padding-bottom:24px}
 .tab{display:none}.tab.active{display:block}
 .section-title{background:#f8fafc;border-left:4px solid var(--rojo);padding:9px 12px;margin:16px 0 10px;font-weight:900;color:var(--azul);text-transform:uppercase}
 label{display:block;margin-bottom:5px;font-size:10px;font-weight:800;color:#344054;text-transform:uppercase}
@@ -54,7 +47,7 @@ input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;borde
 textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{font-size:10px;color:var(--muted)}
 .party-table,.form-table,.pit-table{width:100%;border-collapse:collapse}.party-table th,.party-table td,.form-table th,.form-table td{border:1px solid var(--linea);padding:7px}.party-table th,.form-table th{background:#e7eff6;color:#143752;font-size:10px;text-transform:uppercase;text-align:left}
 .party-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.party-actions button{font-size:10px}.party-remove{background:#c92d43!important}.hidden{display:none!important}
-.project-prof-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:10px}.inline-check{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;text-transform:none}.inline-check input{width:auto}
+.project-prof-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.inline-check{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;text-transform:none}.inline-check input{width:auto}
 .catastral-panel{border:1px solid #b8cbe0;border-radius:12px;padding:10px;background:#f8fbff}
 .catastral-line{display:grid;grid-template-columns:46px 46px 86px 86px 70px 70px minmax(160px,1fr) 42px;gap:6px;align-items:end}
 .catastral-info{display:grid;grid-template-columns:1.2fr .55fr 1.2fr;gap:8px;margin-top:10px}
@@ -62,32 +55,28 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{padding:10px;border:1px solid var(--linea);border-radius:10px;background:#f8fafc}
 .egob-panel{background:#fff;border:1px solid var(--linea);border-radius:12px;box-shadow:var(--sombra);margin-bottom:12px;overflow:hidden}.egob-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#eef4f8;border-bottom:1px solid var(--linea)}.egob-head h3{margin:0;color:#153652;font-size:12px}.egob-body{padding:14px;font-family:Arial,sans-serif;font-size:12pt;line-height:1.45;white-space:pre-wrap;color:#111}
 .pdf-toolbar{position:sticky;top:0;z-index:4;display:flex;justify-content:flex-end;gap:8px;padding:4px 0 8px;background:var(--gris)}.pdf-toolbar button{background:#17704e}
-.report-page{position:relative;width:210mm;min-height:297mm;margin:0 auto 14px;background:#fff;box-shadow:0 2px 10px #0002;overflow:hidden;font-family:Arial,sans-serif;font-size:12pt;line-height:1.35;color:#111}.report-page-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}.report-page-inner{position:relative;z-index:1;padding:25.4mm;min-height:297mm}.report-page-inner *{font-family:Arial,sans-serif!important;font-size:12pt!important}.report-page-inner h2{border-bottom:1px solid #333;padding-bottom:3pt}.report-page-inner p{text-align:justify;margin:0 0 8pt}.report-page-inner table{width:100%;border-collapse:collapse}.report-page-inner th,.report-page-inner td{border:1px solid #777;padding:4pt}
+.report-page{position:relative;width:210mm;min-height:297mm;margin:0 auto 14px;background:#fff;box-shadow:0 2px 10px #0002;overflow:hidden;font-family:Arial,sans-serif;font-size:12pt;line-height:1.35;color:#111}
+.report-page-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}
+.report-page-inner{position:relative;z-index:1;padding:25.4mm;min-height:297mm}
+.report-page-inner *{font-family:Arial,sans-serif!important;font-size:12pt!important}
+.report-page-inner h2{border-bottom:1px solid #333;padding-bottom:3pt}
+.report-page-inner h2,.report-page-inner h3{font-weight:700;margin:10pt 0 5pt}
+.report-page-inner p{text-align:justify;margin:0 0 8pt}
+.report-page-inner table{width:100%;border-collapse:collapse}
+.report-page-inner th,.report-page-inner td{border:1px solid #777;padding:4pt}
+.report-meta{text-align:right;font-weight:700}
+.zone-planning-table{table-layout:fixed;width:100%}
+.zone-planning-table col.label-col{width:33%}
+.zone-planning-table col.value-col{width:17%}
+.zone-planning-table td:nth-child(1),.zone-planning-table td:nth-child(3){white-space:nowrap}
+.zone-planning-table td:nth-child(2),.zone-planning-table td:nth-child(4){text-align:center}
+.zone-planning-table th{text-align:center;font-weight:700}
+.signature-block{margin-top:42pt}
 .report-source{position:absolute;left:-99999px;visibility:hidden;width:210mm}
 .map-modal{position:fixed;inset:0;background:#0008;z-index:1000;display:none;place-items:center;padding:20px}.map-modal.open{display:grid}.map-modal-box{width:min(1000px,95vw);background:#fff;border-radius:16px;padding:12px}.map-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:900;color:var(--azul)}#pitMapModalCanvas{height:70vh;border-radius:12px}
 .alert{position:fixed;right:18px;bottom:18px;z-index:1500;max-width:420px;padding:10px 12px;border-radius:10px;background:#fff7e6;border:1px solid #ffe0a3;color:#664500}
-
-.anexos-box{margin-top:14px;padding:14px;border:1px solid #b8cbe0;border-radius:12px;background:#f8fbff}
-.anexos-title{margin:0 0 6px;padding:9px 11px;border-left:4px solid var(--rojo);background:#eef4fa;color:var(--azul);font-weight:900;text-transform:uppercase}
-.anexos-help{margin:0 0 10px;color:var(--muted);font-size:11px}
-.anexos-table-wrap{width:100%;overflow-x:auto}
-.anexos-table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}
-.anexos-table th,.anexos-table td{border:1px solid #b8cbe0;padding:6px;vertical-align:middle}
-.anexos-table th{background:#e5eef7;color:#0b2b4c;font-size:10px;font-weight:900;text-transform:uppercase;text-align:center}
-.anexos-table td:first-child{text-align:center;font-weight:900;color:#0b2b4c}
-.anexos-table input[type="number"],.anexos-table select{width:100%;min-width:0;padding:8px;border:1px solid #c8d6e5;border-radius:8px;background:#fff}
-.anexos-check{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:10px;font-weight:800;text-transform:none}
-.anexos-check input[type="checkbox"]{width:17px;height:17px;margin:0}
-.anexos-planos{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
-.anexos-planos input[type="number"]{width:58px;flex:0 0 58px;padding:6px;text-align:center}
-.anexos-actions{display:flex;justify-content:flex-end;margin-top:10px}
-.anexos-preview{margin-top:10px;padding:9px 11px;border:1px dashed #9bb3ca;border-radius:9px;background:#fff;color:#17324d;font-size:11px;line-height:1.5}
-.anexos-preview p{margin:0 0 6px}.anexos-preview p:last-child{margin-bottom:0}
-.anexos-remove{background:#c92d43!important;padding:7px 9px;font-size:9px}
-@media(max-width:900px){.anexos-table{min-width:820px;table-layout:auto}}
-
 @page{size:A4;margin:0}
-@media(max-width:1000px){html,body{height:auto;overflow:auto}header{position:relative}main{height:auto;overflow:visible}.grid-main{grid-template-columns:1fr}.project-prof-row,.row,.row3,.kpis,.catastral-info{grid-template-columns:1fr}.catastral-line{grid-template-columns:repeat(4,1fr)}aside{position:relative;top:auto;height:auto;overflow:visible}.tabs{position:relative;top:auto}section.right,.content-scroll{height:auto;overflow:visible}}
+@media(max-width:1000px){html,body{height:auto;overflow:auto}main{height:auto;overflow:visible}.grid-main{grid-template-columns:1fr}.project-prof-row,.row,.row3,.kpis,.catastral-info{grid-template-columns:1fr}.catastral-line{grid-template-columns:repeat(4,1fr)}aside,section.right,.content-scroll{height:auto;overflow:visible}}
 @media print{header,aside,.tabs,.egob-panel,.pdf-toolbar,.no-print{display:none!important}html,body,main,.grid-main,section.right,.content-scroll{height:auto;overflow:visible;margin:0;padding:0;background:#fff}.grid-main{display:block}.tab{display:none!important}#tab-vista{display:block!important}.report-page{margin:0;box-shadow:none;page-break-after:always}.report-page:last-child{page-break-after:auto}}
 </style>
 </head>
@@ -153,131 +142,71 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
    <button type="button" onclick="addOwner()">Agregar propietario</button>
    <button type="button" onclick="addProxy()">Agregar apoderado</button>
   </div>
-
   <div id="proxyBlock" class="hidden" style="margin-top:12px">
-   <table class="party-table">
-    <thead><tr><th>Nombre del apoderado</th><th>CI/RUC del apoderado</th><th>Acción</th></tr></thead>
-    <tbody id="proxiesBody"></tbody>
-   </table>
+   <table class="party-table"><thead><tr><th>Nombre del apoderado</th><th>CI/RUC del apoderado</th><th>Acción</th></tr></thead><tbody id="proxiesBody"></tbody></table>
   </div>
 
   <div class="project-prof-row" style="margin-top:12px">
    <div class="field">
     <label>Proyectista</label>
-    <input id="proyectistaSelect" list="proyectistaDatalist" placeholder="Escriba o seleccione un profesional registrado..." autocomplete="off">
-    <datalist id="proyectistaDatalist"></datalist>
+    <select id="proyectistaSelect"><option value="">Cargando profesionales...</option></select>
+    <label class="inline-check" style="margin-top:7px"><input type="checkbox" id="proyectistaManualToggle"> Ingresar proyectista manualmente</label>
+    <input id="proyectistaManual" class="hidden" placeholder="Nombre completo" style="margin-top:7px">
     <div id="profStatus" class="mini"></div>
    </div>
-   <div class="field"><label>RUC/Cédula proyectista</label><input id="rucProy" placeholder="RUC/Cédula"></div>
+   <div class="field"><label>Registro Municipal</label><input id="registroMunicipal" readonly></div>
+   <div class="field"><label>RUC/Cédula proyectista</label><input id="rucProy" readonly></div>
   </div>
 
   <div class="section-title">2. Ubicación del predio</div>
   <div class="catastral-panel">
    <div class="mini">Buscador de clave catastral. Por defecto: Prov. 06 y Cant. 01.</div>
    <div class="catastral-line">
-    <div><label>PROV</label><input id="catProv" value="06"></div>
-    <div><label>CANT</label><input id="catCant" value="01"></div>
-    <div><label>PARR</label><select id="catParro"></select></div>
-    <div><label>ZONA</label><select id="catZona"></select></div>
-    <div><label>SECT</label><input id="catSect"></div>
-    <div><label>POLG</label><input id="catPolg"></div>
-    <div><label>PRED</label><input id="catPred"></div>
+    <div><label>PROV</label><input id="catProv" value="06"></div><div><label>CANT</label><input id="catCant" value="01"></div>
+    <div><label>PARR</label><select id="catParro"></select></div><div><label>ZONA</label><select id="catZona"></select></div>
+    <div><label>SECT</label><input id="catSect"></div><div><label>POLG</label><input id="catPolg"></div><div><label>PRED</label><input id="catPred"></div>
     <button onclick="buscarClaveCatastral()">🔍</button>
    </div>
    <label class="inline-check" style="justify-content:flex-end;margin-top:7px"><input type="checkbox" id="claveManualToggle"> Ingresar Clave Catastral Manualmente</label>
    <div id="claveManualWrap" class="field hidden"><label>Clave catastral manual</label><input id="claveManual"></div>
-   <div class="catastral-info">
-    <div><label>Parroquia</label><input id="catParroquia" readonly></div>
-    <div><label>Urbano / Rural</label><input id="catUrbanoRural" readonly></div>
-    <div><label>Clave generada</label><input id="catClave" readonly></div>
-   </div>
+   <div class="catastral-info"><div><label>Parroquia</label><input id="catParroquia" readonly></div><div><label>Urbano / Rural</label><input id="catUrbanoRural" readonly></div><div><label>Clave generada</label><input id="catClave" readonly></div></div>
   </div>
-  <div class="row" style="margin-top:12px">
-   <div class="field"><label>Dirección</label><input id="direccion"></div>
-   <div class="field"><label>Barrio / sector</label><input id="barrio"></div>
-  </div>
+  <div class="row" style="margin-top:12px"><div class="field"><label>Dirección</label><input id="direccion"></div><div class="field"><label>Barrio / sector</label><input id="barrio"></div></div>
   <div class="field"><label>Nombre del proyecto</label><input id="proyectoNombre"></div>
 
-  <div class="section-title">3. Certificado de gravamen</div>
+  <div class="section-title">3. Certificado de gravamen e IPRUS</div>
   <div class="row3">
-   <div class="field"><label>Fojas gravamen</label><input id="gFojas"></div>
-   <div class="field"><label>Carpeta gravamen</label><input id="gCarpeta"></div>
-   <div class="field"><label>Ficha registral</label><input id="gFicha"></div>
-   <div class="field"><label>Nro. certificado</label><input id="gCert"></div>
-   <div class="field"><label>Referencia</label><input id="gRef"></div>
-   <div class="field"><label>Fecha certificado</label><input type="date" id="gFecha"></div>
-   <div class="field"><label>Área gravamen (m²)</label><input type="number" step="0.01" id="areaGrav"></div>
-  </div>
-  <div class="field"><label>Texto de dominio / calidad de propietario</label><textarea id="textoGrav"></textarea></div>
-
-  <div class="section-title">4. IPRUS</div>
-  <div class="row3">
-   <div class="field"><label>Fojas</label><input id="iFojas"></div>
-   <div class="field"><label>Carpeta</label><input id="iCarpeta"></div>
-   <div class="field"><label>Nro. IPRUS</label><input id="nroIprus"></div>
-   <div class="field"><label>eGOB IPRUS</label><input id="egobIprus" inputmode="numeric" placeholder="Nro. eGOB del IPRUS"></div>
-   <div class="field"><label>Técnico IPRUS</label><input id="tecnicoIprus"></div>
+   <div class="field"><label>Fojas gravamen</label><input id="gFojas"></div><div class="field"><label>Carpeta gravamen</label><input id="gCarpeta"></div><div class="field"><label>Ficha registral</label><input id="gFicha"></div>
+   <div class="field"><label>Nro. certificado</label><input id="gCert"></div><div class="field"><label>Referencia</label><input id="gRef"></div><div class="field"><label>Fecha certificado</label><input type="date" id="gFecha"></div>
+   <div class="field"><label>Área gravamen (m²)</label><input type="number" step="0.01" id="areaGrav"></div><div class="field"><label>Fojas IPRUS</label><input id="iFojas"></div><div class="field"><label>Carpeta IPRUS</label><input id="iCarpeta"></div>
+   <div class="field"><label>Nro. IPRUS</label><input id="nroIprus"></div><div class="field"><label>eGOB IPRUS</label><input id="egobIprus"></div><div class="field"><label>Técnico IPRUS</label><input id="tecnicoIprus"></div>
    <div class="field"><label>Área IPRUS (m²)</label><input type="number" step="0.01" id="areaIprus"></div>
   </div>
+  <div class="field"><label>Texto de dominio / calidad de propietario</label><textarea id="textoGrav"></textarea></div>
   <div class="field"><label>Linderos y dimensiones generales</label><textarea id="linderos"></textarea></div>
 
-  <div class="section-title">Factibilidades</div>
-
+  <div class="section-title">4. Factibilidades, predial, RUC y patente</div>
   <h3>RIOBAMBA EP</h3>
-  <div class="row3">
-   <div class="field"><label>Fojas</label><input id="epFojas"></div>
-   <div class="field"><label>Carpeta</label><input id="epCarpeta"></div>
-   <div class="field"><label>Tipo documento</label>
-    <select id="epTipo"><option value="">Seleccione...</option><option>Informe de factibilidad de servicios</option><option>Parámetros de Diseño</option></select>
-   </div>
-   <div class="field"><label>Nro. oficio</label><input id="epOficio"></div>
-   <div class="field"><label>Fecha</label><input type="date" id="epFecha"></div>
-   <div class="field"><label>Técnico/a</label><input id="epTecnico"></div>
-  </div>
-  <div class="field"><label>Solicitado por</label><input id="epSolicita"></div>
-  <div class="field"><label>Datos / texto de factibilidad</label><textarea id="epDatos"></textarea></div>
+  <div class="row3"><div class="field"><label>Fojas</label><input id="epFojas"></div><div class="field"><label>Carpeta</label><input id="epCarpeta"></div><div class="field"><label>Tipo documento</label><select id="epTipo"><option value="">Seleccione...</option><option>Informe de factibilidad de servicios</option><option>Parámetros de Diseño</option></select></div><div class="field"><label>Nro. oficio</label><input id="epOficio"></div><div class="field"><label>Fecha</label><input type="date" id="epFecha"></div><div class="field"><label>Técnico/a</label><input id="epTecnico"></div></div>
+  <div class="field"><label>Solicitado por</label><input id="epSolicita"></div><div class="field"><label>Datos / texto de factibilidad</label><textarea id="epDatos"></textarea></div>
 
   <h3>EERSA</h3>
-  <div class="row3">
-   <div class="field"><label>Fojas</label><input id="eeFojas"></div>
-   <div class="field"><label>Carpeta</label><input id="eeCarpeta"></div>
-   <div class="field"><label>Nro. EERSA-DIC-</label><input id="eeOficio"></div>
-   <div class="field"><label>Fecha</label><input type="date" id="eeFecha"></div>
-   <div class="field"><label>Técnico EERSA</label><input id="eeTecnico"></div>
-  </div>
+  <div class="row3"><div class="field"><label>Fojas</label><input id="eeFojas"></div><div class="field"><label>Carpeta</label><input id="eeCarpeta"></div><div class="field"><label>Nro. EERSA-DIC-</label><input id="eeOficio"></div><div class="field"><label>Fecha</label><input type="date" id="eeFecha"></div><div class="field"><label>Técnico EERSA</label><input id="eeTecnico"></div></div>
   <div class="field"><label>Datos / texto EERSA</label><textarea id="eeDatos"></textarea></div>
 
   <h3>CNT</h3>
-  <div class="row3">
-   <div class="field"><label>Fojas</label><input id="cntFojas"></div>
-   <div class="field"><label>Carpeta</label><input id="cntCarpeta"></div>
-   <div class="field"><label>Nro. CNTEP-RG3-CH-TEC-</label><input id="cntOficio"></div>
-   <div class="field"><label>Fecha</label><input type="date" id="cntFecha"></div>
-   <div class="field"><label>Técnico CNT</label><input id="cntTecnico"></div>
-   <div class="field"><label>Nro. líneas</label><input id="cntLineas"></div>
-  </div>
+  <div class="row3"><div class="field"><label>Fojas</label><input id="cntFojas"></div><div class="field"><label>Carpeta</label><input id="cntCarpeta"></div><div class="field"><label>Nro. CNTEP-RG3-CH-TEC-</label><input id="cntOficio"></div><div class="field"><label>Fecha</label><input type="date" id="cntFecha"></div><div class="field"><label>Técnico CNT</label><input id="cntTecnico"></div><div class="field"><label>Nro. líneas</label><input id="cntLineas"></div></div>
   <div class="field"><label>Datos / texto CNT</label><textarea id="cntDatos"></textarea></div>
 
   <h3>Impuesto predial</h3>
-  <div class="row">
-   <div class="field"><label>Fojas</label><input id="pFojas"></div>
-   <div class="field"><label>Carpeta</label><input id="pCarpeta"></div>
-  </div>
-  <div class="field"><label>Datos del impuesto predial</label><textarea id="datosImpuestoPredial" placeholder="Copie y pegue aquí el texto adicional del comprobante de impuesto predial."></textarea></div>
+  <div class="row"><div class="field"><label>Fojas</label><input id="pFojas"></div><div class="field"><label>Carpeta</label><input id="pCarpeta"></div></div>
+  <div class="field"><label>Datos del impuesto predial</label><textarea id="datosImpuestoPredial"></textarea></div>
 
-  <div class="section-title">9. RUC del proyectista</div>
-  <div class="row">
-   <div class="field"><label>Fojas RUC</label><input id="rFojas"></div>
-   <div class="field"><label>Carpeta RUC</label><input id="rCarpeta"></div>
-  </div>
-  <div class="field"><label>Datos RUC</label><textarea id="datosRuc" placeholder="Texto adicional que reemplaza la variable {{Datos_RUC}} en el Informe."></textarea></div>
-
-  <div class="section-title">Patente del proyectista</div>
-  <div class="row">
-   <div class="field"><label>Fojas patente</label><input id="patFojas"></div>
-   <div class="field"><label>Carpeta patente</label><input id="patCarpeta"></div>
-  </div>
-  <div class="field"><label>Datos de patente</label><textarea id="datosPatente" placeholder="Copie y pegue aquí el texto adicional de la patente municipal."></textarea></div>
+  <h3>RUC y patente del proyectista</h3>
+  <div class="row"><div class="field"><label>Fojas RUC</label><input id="rFojas"></div><div class="field"><label>Carpeta RUC</label><input id="rCarpeta"></div></div>
+  <div class="field"><label>Datos del RUC</label><textarea id="datosRuc"></textarea></div>
+  <div class="row"><div class="field"><label>Fojas patente</label><input id="patFojas"></div><div class="field"><label>Carpeta patente</label><input id="patCarpeta"></div></div>
+  <div class="field"><label>Datos de patente</label><textarea id="datosPatente"></textarea></div>
  </div>
 
  <div id="tab-propuesta" class="tab card no-print">
@@ -289,6 +218,8 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
    <div class="field"><label>¿Presenta afectación vial?</label><select id="presentaAfectacion"><option>No</option><option>Sí</option></select></div>
    <div class="field"><label>Área afectación vial (m²)</label><input type="number" step="0.01" id="areaAfectada"></div>
    <div class="field"><label>Área afectación vial propuesta (m²)</label><input type="number" step="0.01" id="areaAfectadaProp"></div>
+   <div class="field"><label>Densidad bruta (hab/ha)</label><input id="densBruta"></div>
+   <div class="field"><label>Densidad neta (hab/ha)</label><input id="densNeta"></div>
   </div>
   <div class="field"><label>Texto adicional de propuesta de vías</label><textarea id="viasTexto"></textarea></div>
   <div class="field"><label>Memoria técnica · área verde y equipamiento</label><textarea id="memoria"></textarea></div>
@@ -296,11 +227,7 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
   <div class="section-title">6. Loteamiento y cuadro de áreas</div>
   <div class="row"><div class="field"><label>Número de lotes</label><select id="nLotes"></select></div><div class="field"><label>&nbsp;</label><button class="secondary" onclick="renderLots()">Actualizar tabla</button></div></div>
   <table class="form-table"><thead><tr><th>Lote</th><th>Área (m²)</th></tr></thead><tbody id="lotsBody"></tbody><tfoot><tr><th>Total útil</th><th id="sumLots">0.00</th></tr></tfoot></table>
-  <div class="row" style="margin-top:10px">
-   <div class="field"><label>Densidad Bruta (hab/ha)</label><input id="densBruta" placeholder="{{Den_bruta}}"></div>
-   <div class="field"><label>Densidad Neta (hab/ha)</label><input id="densNeta" placeholder="{{Den_Neta}}"></div>
-  </div>
-  <div class="kpis"><div class="kpi"><b>Área IPRUS</b><div id="kIprus"></div></div><div class="kpi"><b>Área útil lotes</b><div id="kLotes"></div></div><div class="kpi"><b>Área útil urbanizable</b><div id="kUrb"></div></div></div>
+  <div class="kpis" style="margin-top:10px"><div class="kpi"><b>Área IPRUS</b><div id="kIprus"></div></div><div class="kpi"><b>Área útil lotes</b><div id="kLotes"></div></div><div class="kpi"><b>Área útil urbanizable</b><div id="kUrb"></div></div></div>
 
   <div class="section-title">7. Vías, retiros y área verde</div>
   <div class="field"><label>Texto adicional de retiros y adosamientos</label><textarea id="retirosExtra"></textarea></div>
@@ -309,50 +236,13 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 
   <div class="section-title">8. Recomendaciones y adjuntos</div>
   <div class="field"><label>Recomendaciones adicionales</label><textarea id="recomExtra"></textarea></div>
-
-  <div class="anexos-box" id="anexosBox">
-   <div class="anexos-title">ANEXOS</div>
-   <p class="anexos-help">Agregue una fila por cada carpeta, folder o grupo de fojas que forme parte del expediente.</p>
-   <div class="anexos-table-wrap">
-    <table class="anexos-table">
-     <colgroup>
-      <col style="width:10%">
-      <col style="width:19%">
-      <col style="width:14%">
-      <col style="width:21%">
-      <col style="width:15%">
-      <col style="width:11%">
-      <col style="width:10%">
-     </colgroup>
-     <thead>
-      <tr>
-       <th>Numeración</th>
-       <th>Tipo</th>
-       <th>N.º de fojas</th>
-       <th>Planos incluidos</th>
-       <th>Agregar CDs</th>
-       <th>N.º de CDs</th>
-       <th>Acción</th>
-      </tr>
-     </thead>
-     <tbody id="anexosBody"></tbody>
-    </table>
-   </div>
-   <div class="anexos-actions">
-    <button type="button" class="secondary" onclick="addAnexo()">+ Agregar fila</button>
-   </div>
-   <div id="anexosPreview" class="anexos-preview"></div>
-  </div>
+  <div class="field"><label>Detalle de adjuntos / carpetas</label><textarea id="adjuntos"></textarea></div>
  </div>
 
  <div id="tab-vista" class="tab">
-  <div class="egob-panel">
-   <div class="egob-head"><h3>Texto para copiar en eGOB</h3><button onclick="copyEgob()">Copiar texto</button></div>
-   <div id="egobText" class="egob-body"></div>
-  </div>
+  <div class="egob-panel"><div class="egob-head"><h3>Texto para copiar en eGOB</h3><button onclick="copyEgob()">Copiar texto</button></div><div id="egobText" class="egob-body"></div></div>
   <div class="pdf-toolbar no-print"><button onclick="renderReport()">Actualizar vista</button><button onclick="window.print()">Generar / Guardar PDF</button></div>
-  <div id="report"></div>
-  <div id="reportSource" class="report-source"></div>
+  <div id="report"></div><div id="reportSource" class="report-source"></div>
  </div>
  </div>
 </section>
@@ -365,9 +255,10 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 <script>
 const SUPABASE_URL='https://lfinvpmobnczgtabtwfs.supabase.co';
 const SUPABASE_KEY='sb_publishable_oARH0ZQa0_d8w_dkYYd1dw_NlWSUn9i';
+const TEMPLATE_URL='data/anteproyecto_subdivision_plantilla.csv';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'allpa-phdu-auth-v1'}});
 let profile=null;
-const state={sideIndex:0,pitItems:[],catastralBase:[],owners:[],proxies:[],professionals:[],anexos:[]};
+const state={sideIndex:0,pitItems:[],catastralBase:[],owners:[],proxies:[],professionals:[],templateRows:[]};
 let miniMap=null,modalMap=null;
 const $=id=>document.getElementById(id);
 const v=id=>($(id)?.value||'').trim();
@@ -381,77 +272,8 @@ async function authGuard(){const {data:{session}}=await sb.auth.getSession();if(
 function technicianName(){return String(profile?.firma_nombre||profile?.nombre_completo||'').trim()}
 function technicianCargo(){return String(profile?.firma_cargo||profile?.cargo||'').trim()}
 
-
-function ensureAnexos(){
- if(!Array.isArray(state.anexos))state.anexos=[];
- if(!state.anexos.length)state.anexos.push({tipo:'carpeta',fojas:'',incluyePlanos:false,planos:'',incluyeCds:false,cds:''});
- state.anexos=state.anexos.map(row=>({
-  tipo:['carpeta','folder','fojas'].includes(String(row?.tipo||'carpeta').toLowerCase())?String(row.tipo).toLowerCase():'carpeta',
-  fojas:row?.fojas==null?'':String(row.fojas),
-  incluyePlanos:!!row?.incluyePlanos,
-  planos:row?.planos==null?'':String(row.planos),
-  incluyeCds:!!row?.incluyeCds,
-  cds:row?.cds==null?'':String(row.cds)
- }));
- return state.anexos;
-}
-function anexoTipoNumero(index,tipo){
- let n=0;const rows=ensureAnexos();
- for(let i=0;i<=index;i++)if(rows[i]?.tipo===tipo)n++;
- return n;
-}
-function anexoLinea(row,index,placeholder=true){
- const f=String(row.fojas||'').trim()||(placeholder?'…':'');
- const p=String(row.planos||'').trim()||(placeholder?'…':'');
- const c=String(row.cds||'').trim()||(placeholder?'…':'');
- let line='';
- if(row.tipo==='carpeta')line=`Carpeta ${anexoTipoNumero(index,'carpeta')}: ${f} fojas`;
- else if(row.tipo==='folder')line=`Folder ${anexoTipoNumero(index,'folder')}: ${f} fojas`;
- else line=`${f} fojas`;
- if(row.incluyePlanos)line+=` incluido ${p} ${Number(p)===1?'plano':'planos'}`;
- line+=' en su foliado';
- if(row.incluyeCds)line+=` + ${c} ${Number(c)===1?'CD':'CDs'}`;
- return line;
-}
-function anexosHtml(placeholder=true){
- return ensureAnexos().map((r,i)=>esc(anexoLinea(r,i,placeholder))).join('<br><br>');
-}
-function renderAnexosPreview(){
- const el=$('anexosPreview');if(!el)return;
- el.innerHTML=ensureAnexos().map((r,i)=>`<p>${esc(anexoLinea(r,i,true))}</p>`).join('');
-}
-function renderAnexos(){
- const body=$('anexosBody');if(!body)return;
- const rows=ensureAnexos();
- body.innerHTML=rows.map((row,i)=>`<tr>
-  <td>${row.tipo==='carpeta'?`Carpeta ${anexoTipoNumero(i,'carpeta')}`:(row.tipo==='folder'?`Folder ${anexoTipoNumero(i,'folder')}`:'—')}</td>
-  <td><select onchange="updateAnexo(${i},'tipo',this.value)">
-   <option value="carpeta" ${row.tipo==='carpeta'?'selected':''}>Carpeta</option>
-   <option value="folder" ${row.tipo==='folder'?'selected':''}>Folder</option>
-   <option value="fojas" ${row.tipo==='fojas'?'selected':''}>Fojas</option>
-  </select></td>
-  <td><input type="number" min="0" step="1" inputmode="numeric" value="${esc(row.fojas)}" placeholder="Fojas" oninput="updateAnexo(${i},'fojas',this.value)"></td>
-  <td><div class="anexos-planos"><label class="anexos-check"><input type="checkbox" ${row.incluyePlanos?'checked':''} onchange="updateAnexo(${i},'incluyePlanos',this.checked)"> incluido</label><input type="number" min="0" step="1" inputmode="numeric" value="${esc(row.planos)}" placeholder="N.º" ${row.incluyePlanos?'':'disabled'} oninput="updateAnexo(${i},'planos',this.value)"><span>planos</span></div></td>
-  <td><label class="anexos-check"><input type="checkbox" ${row.incluyeCds?'checked':''} onchange="updateAnexo(${i},'incluyeCds',this.checked)"> + CDs</label></td>
-  <td><input type="number" min="0" step="1" inputmode="numeric" value="${esc(row.cds)}" placeholder="CDs" ${row.incluyeCds?'':'disabled'} oninput="updateAnexo(${i},'cds',this.value)"></td>
-  <td style="text-align:center"><button type="button" class="anexos-remove" onclick="removeAnexo(${i})" ${rows.length<=1?'disabled':''}>Quitar</button></td>
- </tr>`).join('');
- renderAnexosPreview();
-}
-function updateAnexo(index,field,value){
- const rows=ensureAnexos();if(!rows[index])return;
- if(field==='incluyePlanos'||field==='incluyeCds')rows[index][field]=!!value;
- else rows[index][field]=String(value??'');
- if(field==='incluyePlanos'&&!value)rows[index].planos='';
- if(field==='incluyeCds'&&!value)rows[index].cds='';
- if(field==='tipo'||field==='incluyePlanos'||field==='incluyeCds')renderAnexos();else renderAnexosPreview();
- renderReport();
-}
-function addAnexo(){ensureAnexos().push({tipo:'carpeta',fojas:'',incluyePlanos:false,planos:'',incluyeCds:false,cds:''});renderAnexos();renderReport()}
-function removeAnexo(index){const rows=ensureAnexos();if(rows.length<=1)return;rows.splice(index,1);renderAnexos();renderReport()}
-
 function sideShow(i){state.sideIndex=(i+2)%2;['widget-identificacion','widget-pit'].forEach((id,j)=>$(id).classList.toggle('active',j===state.sideIndex));document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active',j===state.sideIndex));$('sideTitle').textContent=state.sideIndex===0?'1. Identificación del informe':'2. Detalle del código PIT';if(state.sideIndex===1)setTimeout(initMiniMap,50)}
-function sidePrev(){sideShow(state.sideIndex-1)}function sideNext(){sideShow(state.sideIndex+1)}
+function sidePrev(){sideShow(state.sideIndex-1)} function sideNext(){sideShow(state.sideIndex+1)}
 function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelector(`[data-tab="${id}"]`)?.classList.add('active');if(id==='tab-vista')renderReport()}
 
 function addOwner(nombre='',doc=''){state.owners.push({nombre,doc});renderOwners();syncEpSolicitante();renderReport()}
@@ -465,38 +287,53 @@ function ownersText(){return ownerRecords().map(x=>x.nombre.trim()).join(', ').r
 function ownerTreatment(){return ownerRecords().length>1?'los señores':'el/la señor/a'}
 function syncEpSolicitante(){const el=$('epSolicita');if(el.dataset.manual==='1')return;el.value=ownersText()}
 
-function parseSemicolonCSV(text){const rows=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'){if(q&&n==='"'){cell+='"';i++}else q=!q}else if(c===';'&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(cell);cell='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}return rows}
-function normalizeProfessionalName(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase()}
-async function loadProfessionals(){
- try{
-  const r=await fetch('data/profesionales.csv',{cache:'no-store'});
-  const rows=parseSemicolonCSV((await r.text()).replace(/^\uFEFF/,''));
-  const h=rows.shift().map(x=>x.trim().toLowerCase());
-  const idx=x=>h.indexOf(x);
-  state.professionals=rows.map(r=>({registro:(r[idx('registro municipal')]||'').trim(),nombre:(r[idx('nombre')]||'').replace(/\s+/g,' ').trim(),activo:(r[idx('activo')]||'').trim(),titulo:(r[idx('titulo')]||'').trim(),cedula:(r[idx('# de cedula')]||'').trim()})).filter(p=>p.nombre&&/^s[ií]$/i.test(p.activo)&&/^arquitect[oa]$/i.test(p.titulo)&&p.nombre.toUpperCase()!=='NA').sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
-  const dl=$('proyectistaDatalist');
-  dl.innerHTML=state.professionals.map(p=>`<option value="${esc(p.nombre)}" label="${esc(p.cedula||'Profesional registrado')}"></option>`).join('');
-  $('profStatus').textContent=`${state.professionals.length} profesionales registrados cargados. También puede escribir un nombre.`;
- }catch(e){state.professionals=[];$('proyectistaDatalist').innerHTML='';$('profStatus').textContent='Puede escribir el nombre del proyectista manualmente.'}
+function parseSemicolonCSV(text){
+  const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i],n=text[i+1];
+    if(c==='"'){if(q&&n==='"'){cell+='"';i++}else q=!q}
+    else if(c===';'&&!q){row.push(cell);cell=''}
+    else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(cell);cell='';if(row.some(x=>x.trim()))rows.push(row);row=[]}
+    else cell+=c
+  }
+  if(cell||row.length){row.push(cell);if(row.some(x=>String(x).trim()))rows.push(row)}
+  return rows
 }
-function syncProfessional(){
- const typed=v('proyectistaSelect');
- const key=normalizeProfessionalName(typed);
- const p=state.professionals.find(x=>normalizeProfessionalName(x.nombre)===key)||null;
- if(p){$('proyectistaSelect').value=p.nombre;$('rucProy').value=p.cedula||$('rucProy').value||'';$('profStatus').textContent='Profesional registrado seleccionado.'}
- else{$('profStatus').textContent=typed?'Nombre ingresado manualmente. Complete el RUC/Cédula si corresponde.':`${state.professionals.length} profesionales registrados cargados. También puede escribir un nombre.`}
- renderReport();
+async function loadTemplate(){
+  try{
+    const r=await fetch(`${TEMPLATE_URL}?v=100&t=${Date.now()}`,{cache:'no-store'});
+    if(!r.ok)throw new Error(`HTTP ${r.status}`);
+    const rows=parseSemicolonCSV((await r.text()).replace(/^\uFEFF/,''));
+    const h=rows.shift().map(x=>x.trim().toLowerCase());
+    const idx=n=>h.indexOf(n);
+    state.templateRows=rows.map(r=>({
+      destino:String(r[idx('destino')]||'').trim().toLowerCase(),
+      orden:Number(r[idx('orden')]||0),
+      clave:String(r[idx('clave')]||'').trim(),
+      contenido:String(r[idx('contenido')]||'')
+    })).filter(x=>x.destino&&x.contenido).sort((a,b)=>a.orden-b.orden);
+  }catch(e){
+    console.error('Plantilla CSV no disponible',e);
+    state.templateRows=[];
+    notify('No se pudo cargar la plantilla CSV del informe.');
+  }
 }
-function professionalName(){return v('proyectistaSelect')}
+async function loadProfessionals(){try{const r=await fetch('data/profesionales.csv',{cache:'no-store'});const rows=parseSemicolonCSV((await r.text()).replace(/^\uFEFF/,''));const h=rows.shift().map(x=>x.trim().toLowerCase());const idx=x=>h.indexOf(x);state.professionals=rows.map(r=>({registro:(r[idx('registro municipal')]||'').trim(),nombre:(r[idx('nombre')]||'').replace(/\s+/g,' ').trim(),activo:(r[idx('activo')]||'').trim(),titulo:(r[idx('titulo')]||'').trim(),cedula:(r[idx('# de cedula')]||'').trim()})).filter(p=>p.registro&&p.nombre&&/^s[ií]$/i.test(p.activo)&&/^arquitect[oa]$/i.test(p.titulo)&&p.nombre.toUpperCase()!=='NA').sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));$('proyectistaSelect').innerHTML='<option value="">Seleccione un profesional registrado...</option>'+state.professionals.map((p,i)=>`<option value="${i}">${esc(p.nombre)} · Reg. ${esc(p.registro)}</option>`).join('');$('profStatus').textContent=`${state.professionals.length} profesionales registrados cargados.`}catch(e){$('proyectistaSelect').innerHTML='<option value="">No se pudo cargar la lista</option>';$('profStatus').textContent='Active el ingreso manual.'}}
+function syncProfessional(){if($('proyectistaManualToggle').checked)return;const i=$('proyectistaSelect').value;const p=i===''?null:state.professionals[Number(i)];$('registroMunicipal').value=p?.registro||'';$('rucProy').value=p?.cedula||'';renderReport()}
+function setProfessionalManual(on){$('proyectistaManual').classList.toggle('hidden',!on);$('proyectistaSelect').disabled=on;$('registroMunicipal').readOnly=!on;$('rucProy').readOnly=!on;if(on){const i=$('proyectistaSelect').value;const p=i===''?null:state.professionals[Number(i)];if(!$('proyectistaManual').value)$('proyectistaManual').value=p?.nombre||''}else syncProfessional();renderReport()}
+function professionalName(){if($('proyectistaManualToggle').checked)return v('proyectistaManual');const i=$('proyectistaSelect').value;return i===''?'':(state.professionals[Number(i)]?.nombre||'')}
 
 async function loadPit(){try{const r=await fetch('data/iprus_pit_lookup.geojson?v='+Date.now(),{cache:'no-store'});const gj=await r.json(),seen=new Map();(gj.features||[]).forEach(ft=>{const code=String(ft.properties?.codigo_pit||ft.properties?.pit||'').trim();if(code&&!seen.has(code))seen.set(code,{code,properties:ft.properties||{},geometry:ft.geometry})});state.pitItems=[...seen.values()].sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));$('pitSelect').innerHTML='<option value="">Seleccione un PIT...</option>'+state.pitItems.map(x=>`<option>${esc(x.code)}</option>`).join('');$('pitLoadMsg').textContent=`Base PIT cargada: ${state.pitItems.length} códigos.`}catch(e){$('pitSelect').innerHTML='<option>No se pudo cargar PIT</option>'}}
 function selectedPit(){return state.pitItems.find(x=>x.code===v('pitSelect'))}
 function pget(p,...ks){for(const k of ks)if(p?.[k]!=null&&String(p[k]).trim())return p[k];return''}
 function pitVal(...ks){return String(pget(selectedPit()?.properties,...ks)||'')}
-function pitEdifBas(p){
-  return String(pget(p,'edif_bas')||'').trim();
+function renderPit(){
+  const item=selectedPit();if(!item){$('pitDetailTable').innerHTML='';return}
+  const p=item.properties;
+  const rows=[['Parroquia',pget(p,'parroquia')],['Clasificación suelo',pget(p,'clase_suelo','clas_suelo')],['Código PIT',item.code],['Lote mínimo',pget(p,'lote_minimo','lote_min')],['Nro. de Pisos',pget(p,'edif_bas','altura_edificacion')],['Implantación',pget(p,'implantacion','implantac')],['Frente mínimo',pget(p,'frente_minimo','f_min')],['Retiro frontal',pget(p,'retiro_frontal','r_frontal')],['Retiro lateral',pget(p,'retiro_lateral','r_lateral')],['Retiro posterior',pget(p,'retiro_posterior','r_posterio')],['COS planta baja',pget(p,'cos_planta_baja','cos_pb')],['COS total',pget(p,'cos_total')],['Uso principal',pget(p,'uso_principal','u_principa')]];
+  $('pitDetailTable').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1]||'—')}</td></tr>`).join('');
+  const par=pget(p,'parroquia');if(par)$('catParroquia').value=par;renderReport();setTimeout(initMiniMap,40)
 }
-function renderPit(){const item=selectedPit();if(!item){$('pitDetailTable').innerHTML='';return}const p=item.properties;const rows=[['Parroquia',pget(p,'parroquia')],['Clasificación suelo',pget(p,'clase_suelo','clas_suelo')],['Código PIT',item.code],['Lote mínimo',pget(p,'lote_minimo','lote_min')],['Nro. de pisos',pitEdifBas(p)],['Implantación',pget(p,'implantacion','implantac')],['Frente mínimo',pget(p,'frente_minimo','f_min')],['Retiro frontal',pget(p,'retiro_frontal','r_frontal')],['Retiro lateral',pget(p,'retiro_lateral','r_lateral')],['Retiro posterior',pget(p,'retiro_posterior','r_posterio')],['COS planta baja',pget(p,'cos_planta_baja','cos_pb')],['COS total',pget(p,'cos_total')],['Uso principal',pget(p,'uso_principal','u_principa')]];$('pitDetailTable').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1]||'—')}</td></tr>`).join('');const par=pget(p,'parroquia');if(par)$('catParroquia').value=par;renderReport();setTimeout(initMiniMap,40)}
 function utm17sToLatLng(E,N){const a=6378137,e=.00669438,k=.9996;let x=Number(E)-500000,y=Number(N)-10000000,lo=-81,ep=e/(1-e),M=y/k,mu=M/(a*(1-e/4-3*e**2/64-5*e**3/256)),e1=(1-Math.sqrt(1-e))/(1+Math.sqrt(1-e)),fp=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu),s=Math.sin(fp),c=Math.cos(fp),t=Math.tan(fp),C=ep*c*c,T=t*t,N1=a/Math.sqrt(1-e*s*s),R=a*(1-e)/(1-e*s*s)**1.5,D=x/(N1*k);let lat=fp-(N1*t/R)*(D*D/2-(5+3*T+10*C-4*C*C-9*ep)*D**4/24+(61+90*T+298*C+45*T*T-252*ep-3*C*C)*D**6/720);let lon=(D-(1+2*T+C)*D**3/6+(5-2*C+28*T-3*C*C+8*ep+24*T*T)*D**5/120)/c;return[lat*180/Math.PI,lo+lon*180/Math.PI]}
 function transformCoords(c){if(!Array.isArray(c))return c;if(c.length>=2&&typeof c[0]==='number'){const[lat,lon]=utm17sToLatLng(c[0],c[1]);return[lon,lat]}return c.map(transformCoords)}
 function wgsGeom(g){return g?{type:g.type,coordinates:transformCoords(g.coordinates)}:null}
@@ -515,134 +352,90 @@ function renderLots(){const n=parseInt(v('nLotes')||2),old={};document.querySele
 function lotData(){return[...document.querySelectorAll('[data-lot]')].map((x,i)=>({i:i+1,a:parseFloat(x.value||0)||0}))}
 function calc(){const s=lotData().reduce((a,b)=>a+b.a,0),u=num('areaIprus')-num('areaAfectada')-num('areaAfectadaProp');$('sumLots').textContent=fmt(s);$('kIprus').textContent=fmt(num('areaIprus'))+' m²';$('kLotes').textContent=fmt(s)+' m²';$('kUrb').textContent=fmt(u)+' m²'}
 function pct(a,b){return b?(a/b*100).toFixed(2)+'%':'0.00%'}
-function lotTable(){const d=lotData();return`<table><tr><th>Nro.</th><th>Área</th></tr>${d.map(x=>`<tr><td>LOTE ${x.i}</td><td>${fmt(x.a)}</td></tr>`).join('')}<tr><th>TOTAL ÚTIL</th><th>${fmt(d.reduce((a,b)=>a+b.a,0))}</th></tr></table>`}
-function lotCountText(n){const w={2:'dos',3:'tres',4:'cuatro',5:'cinco',6:'seis',7:'siete',8:'ocho',9:'nueve',10:'diez'};n=Number(n)||2;return `${w[n]||n} (${n})`}
+
+function lotTable(){
+  const d=lotData(), cols=d.length<=5?1:d.length<=10?2:3, perCol=Math.ceil(d.length/cols), rows=[];
+  for(let r=0;r<perCol;r++){
+    const cells=[];
+    for(let c=0;c<cols;c++){const x=d[c*perCol+r];cells.push(x?`<td>LOTE ${x.i}</td><td>${fmt(x.a)}</td>`:`<td></td><td></td>`)}
+    rows.push(`<tr>${cells.join('')}</tr>`);
+  }
+  return `<table class="lots-report-table"><tr>${Array.from({length:cols},()=>'<th>Nro.</th><th>ÁREA</th>').join('')}</tr>${rows.join('')}<tr><th colspan="${cols*2-2}">TOTAL UTIL</th><th colspan="2">${fmt(d.reduce((a,b)=>a+b.a,0))}</th></tr></table>`
+}
 function areaTable(){const ip=num('areaIprus'),g=num('areaGrav'),a=num('areaAfectada'),p=num('areaAfectadaProp'),l=lotData().reduce((x,y)=>x+y.a,0),u=ip-a-p;return`<table><tr><th>DESCRIPCIÓN</th><th>ÁREA</th><th>U</th><th>PORCENTAJE</th></tr><tr><td>Área Total del Lote (gravamen)</td><td>${fmt(g)}</td><td>m²</td><td>${pct(g,ip)}</td></tr><tr><td>Área Total del Lote (IPRUS)</td><td>${fmt(ip)}</td><td>m²</td><td>100.00%</td></tr><tr><td>Área útil de lotes</td><td>${fmt(l)}</td><td>m²</td><td>-</td></tr><tr><td>Área de afectación vial</td><td>${fmt(a)}</td><td>m²</td><td>${pct(a,ip)}</td></tr><tr><td>Área de afectación vial propuesta</td><td>${fmt(p)}</td><td>m²</td><td>${pct(p,ip)}</td></tr><tr><td>Área Útil Urbanizable</td><td>${fmt(u)}</td><td>m²</td><td>${pct(u,ip)}</td></tr><tr><td>COS PB</td><td>${esc(pitVal('cos_planta_baja','cos_pb'))}</td><td>%</td><td>-</td></tr><tr><td>COS Total</td><td>${esc(pitVal('cos_total'))}</td><td>%</td><td>-</td></tr><tr><td>Densidad Bruta</td><td>${esc(v('densBruta'))}</td><td>hab/ha</td><td>-</td></tr><tr><td>Densidad Neta</td><td>${esc(v('densNeta'))}</td><td>hab/ha</td><td>-</td></tr></table>`}
+function zoneTable(){return `<table class="zone-planning-table"><colgroup><col class="label-col"><col class="value-col"><col class="label-col"><col class="value-col"></colgroup><tr><th colspan="4">ZONA DE PLANEAMIENTO ${esc(v('pitSelect'))}</th></tr><tr><td>Implantación</td><td>${esc(pitVal('implantacion','implantac'))}</td><td>Uso Principal</td><td>${esc(pitVal('uso_principal','u_principa'))}</td></tr><tr><th colspan="2">HABILITACIÓN DE SUELO</th><th colspan="2">EDIFICABILIDAD</th></tr><tr><td>Lote Mínimo</td><td>${esc(pitVal('lote_minimo','lote_min'))}</td><td>Nro. de Pisos</td><td>${esc(pitVal('edif_bas','altura_edificacion'))}</td></tr><tr><td>Frente Mínimo</td><td>${esc(pitVal('frente_minimo','f_min'))}</td><td>Retiro Frontal</td><td>${esc(pitVal('retiro_frontal','r_frontal'))}</td></tr><tr><td>COS PB %</td><td>${esc(pitVal('cos_planta_baja','cos_pb'))}</td><td>Retiro Lateral</td><td>${esc(pitVal('retiro_lateral','r_lateral'))}</td></tr><tr><td>COS TOTAL %</td><td>${esc(pitVal('cos_total'))}</td><td>Retiro Posterior</td><td>${esc(pitVal('retiro_posterior','r_posterio'))}</td></tr></table>`}
+
+function numberText(n){const m={2:'dos (2)',3:'tres (3)',4:'cuatro (4)',5:'cinco (5)',6:'seis (6)',7:'siete (7)',8:'ocho (8)',9:'nueve (9)',10:'diez (10)'};return m[n]||String(n)}
+function templateContext(){
+  const n=parseInt(v('nLotes')||2), affected=v('presentaAfectacion')==='Sí';
+  const memo=`GADMR-GPHDU-MTI-${new Date().getFullYear()}-${v('ita')||'___'}-ITA`;
+  return {
+    MEMO:memo, EGOB_PRINCIPAL:v('egob'), FECHA_LARGA_HOY:dateLong(v('fechaEmision')),
+    NOMBRE_PROYECTO:v('proyectoNombre'), DIRECCION:v('direccion'), BARRIO:v('barrio'),
+    PIT:v('pitSelect'), PARROQUIA:pitVal('parroquia')||v('catParroquia'),
+    TRATAMIENTO_PROPIETARIOS:ownerTreatment(), PROPIETARIOS:ownersText(), CLAVE_CATASTRAL:v('catClave'),
+    G_FOJAS:v('gFojas'),G_CARPETA:v('gCarpeta'),G_FICHA:v('gFicha'),G_CERT:v('gCert'),G_REF:v('gRef'),G_FECHA:dateLong(v('gFecha')),
+    TEXTO_GRAVAMEN:v('textoGrav'),AREA_GRAVAMEN:fmt(num('areaGrav')),LINDEROS:v('linderos'),
+    I_FOJAS:v('iFojas'),I_CARPETA:v('iCarpeta'),NRO_IPRUS:v('nroIprus'),EGOB_IPRUS:v('egobIprus'),TECNICO_IPRUS:v('tecnicoIprus'),AREA_IPRUS:fmt(num('areaIprus')),
+    IMPLANTACION:pitVal('implantacion','implantac'),LOTE_MINIMO:pitVal('lote_minimo','lote_min'),FRENTE_MINIMO:pitVal('frente_minimo','f_min'),RETIRO_FRONTAL:pitVal('retiro_frontal','r_frontal'),RETIRO_LATERAL:pitVal('retiro_lateral','r_lateral'),RETIRO_POSTERIOR:pitVal('retiro_posterior','r_posterio'),
+    EP_FOJAS:v('epFojas'),EP_CARPETA:v('epCarpeta'),EP_TIPO:v('epTipo'),EP_OFICIO:v('epOficio'),EP_FECHA:dateLong(v('epFecha')),EP_TECNICO:v('epTecnico'),EP_SOLICITA:v('epSolicita'),EP_DATOS:v('epDatos'),
+    EE_FOJAS:v('eeFojas'),EE_CARPETA:v('eeCarpeta'),EE_OFICIO:v('eeOficio'),EE_FECHA:dateLong(v('eeFecha')),EE_TECNICO:v('eeTecnico'),EE_DATOS:v('eeDatos'),
+    CNT_FOJAS:v('cntFojas'),CNT_CARPETA:v('cntCarpeta'),CNT_OFICIO:v('cntOficio'),CNT_FECHA:dateLong(v('cntFecha')),CNT_TECNICO:v('cntTecnico'),CNT_LINEAS:v('cntLineas'),CNT_DATOS:v('cntDatos'),
+    P_FOJAS:v('pFojas'),P_CARPETA:v('pCarpeta'),DATOS_IMPUESTO_PREDIAL:v('datosImpuestoPredial'),
+    R_FOJAS:v('rFojas'),R_CARPETA:v('rCarpeta'),PROYECTISTA:professionalName(),RUC_PROYECTISTA:v('rucProy'),DATOS_RUC:v('datosRuc'),
+    PAT_FOJAS:v('patFojas'),PAT_CARPETA:v('patCarpeta'),DATOS_PATENTE:v('datosPatente'),
+    DATOS_TECNICOS:v('datosTecnicos'),NRO_LOTES:n,NRO_LOTES_TEXTO:numberText(n),
+    RETIROS_EXTRA:v('retirosExtra'),
+    TEXTO_PROPUESTA_VIAS:v('viasInternas')==='Sí'?(v('viasTexto')||'Sí'):(v('viasTexto')||'No'),
+    SI_NO_AFECTACION:affected?'sí':'no',TEXTO_AREA_AFECTADA:affected&&num('areaAfectada')?`con un área de ${fmt(num('areaAfectada'))} m²`:'',AFECTACION_EXTRA:v('afExtra'),
+    DATOS_MEMORIA:v('memoria'),VERDE_EXTRA:v('verdeExtra'),RECOMENDACIONES_EXTRA:v('recomExtra'),
+    TABLA_ZONA:zoneTable(),TABLA_LOTES:lotTable(),TABLA_AREAS:areaTable(),
+    BLOQUE_FIRMA:`<div class="signature-block"><b>${esc(technicianName())}</b><br><b>${esc(technicianCargo())}</b></div>`,
+    BLOQUE_ADJUNTOS:`<p><u>Adjunto:</u><br>${nl(v('adjuntos'))}</p>`
+  }
+}
+const RAW_HTML_TOKENS=new Set(['TABLA_ZONA','TABLA_LOTES','TABLA_AREAS','BLOQUE_FIRMA','BLOQUE_ADJUNTOS']);
+function applyTemplate(content,plain=false){
+  const ctx=templateContext();
+  return String(content||'').replace(/\{\{([A-Z0-9_]+)\}\}/g,(_,key)=>{
+    const val=ctx[key]??'';
+    if(plain)return String(val).replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'');
+    if(RAW_HTML_TOKENS.has(key))return String(val);
+    return nl(String(val));
+  })
+}
+function renderDestination(destino,plain=false){
+  const rows=state.templateRows.filter(x=>x.destino===destino).sort((a,b)=>a.orden-b.orden);
+  if(!rows.length)return '';
+  return rows.map(x=>applyTemplate(x.contenido,plain)).join(plain?'\n\n':'\n');
+}
 
 function makeReportPage(){const p=document.createElement('div');p.className='report-page';p.innerHTML='<img class="report-page-bg" src="assets/fondo_institucional.png" alt=""><div class="report-page-inner"></div>';return p}
 function paginateReport(html){
- const report=$('report'),src=$('reportSource');
- src.innerHTML=`<div class="report-page"><div class="report-page-inner">${html}</div></div>`;
- const source=src.querySelector('.report-page-inner');
- report.innerHTML='';
- let page=makeReportPage(),inner=page.querySelector('.report-page-inner');
- report.appendChild(page);
- const maxPagePx=(297*96/25.4)+2;
- const nodes=[...source.children];
-
- function newPage(){
-  page=makeReportPage();
-  inner=page.querySelector('.report-page-inner');
-  report.appendChild(page);
- }
-
- nodes.forEach((node,index)=>{
-  const c=node.cloneNode(true);
-  inner.appendChild(c);
-
-  if(inner.scrollHeight>maxPagePx && inner.children.length>1){
-   inner.removeChild(c);
-   newPage();
-   inner.appendChild(c);
-  }
-
-  /* Evita dejar un título solo al final de la hoja. */
-  if(/^H[1-3]$/.test(c.tagName) && index<nodes.length-1){
-   const next=nodes[index+1].cloneNode(true);
-   inner.appendChild(next);
-   const orphan=inner.scrollHeight>maxPagePx;
-   inner.removeChild(next);
-   if(orphan && inner.children.length>1){
-    inner.removeChild(c);
-    newPage();
-    inner.appendChild(c);
-   }
-  }
- });
- src.innerHTML='';
+  const report=$('report'),src=$('reportSource');
+  src.innerHTML=`<div class="report-page"><div class="report-page-inner">${html}</div></div>`;
+  const source=src.querySelector('.report-page-inner');report.innerHTML='';
+  let page=makeReportPage(),inner=page.querySelector('.report-page-inner');report.appendChild(page);
+  const max=(297-50.8)*(96/25.4);
+  [...source.children].forEach(node=>{
+    const c=node.cloneNode(true);inner.appendChild(c);
+    if(inner.scrollHeight>max&&inner.children.length>1){
+      inner.removeChild(c);page=makeReportPage();inner=page.querySelector('.report-page-inner');report.appendChild(page);inner.appendChild(c)
+    }
+  });
+  src.innerHTML=''
 }
-
 function renderReport(){
- calc();
- const pit=v('pitSelect'),par=pitVal('parroquia')||v('catParroquia'),imp=pitVal('implantacion','implantac'),lm=pitVal('lote_minimo','lote_min'),fm=pitVal('frente_minimo','f_min'),rf=pitVal('retiro_frontal','r_frontal'),rl=pitVal('retiro_lateral','r_lateral'),rp=pitVal('retiro_posterior','r_posterio'),uso=pitVal('uso_principal','u_principa'),cosPB=pitVal('cos_planta_baja','cos_pb'),cosT=pitVal('cos_total'),pisos=pitEdifBas(selectedPit()?.properties||{});
- const y=new Date().getFullYear(),memo=`GADMR-GPHDU-MTI-${y}-${v('ita')||'___'}-ITA`,owners=ownersText(),t=ownerTreatment(),proy=professionalName(),L=parseInt(v('nLotes')||2),Ltxt=lotCountText(L);
- const vias=v('viasInternas')==='Sí'?(v('viasTexto')||'Según la propuesta presentada, el proyecto contempla vías planificadas internas dentro del predio.'):'Según la propuesta presentada el proyecto no contempla vías planificadas internas dentro del predio.';
- const datosRuc=v('datosRuc')?`, ${nl(v('datosRuc'))}`:'';
- const recomExtra=v('recomExtra')?`<p>${nl(v('recomExtra'))}</p>`:'';
- const reportHtml=`<div style="text-align:right;font-weight:700">MEMORANDO Nro. ${esc(memo)}<br>Trámite Nro. ${esc(v('egob'))}<br>Riobamba, ${esc(dateLong(v('fechaEmision')))}</div>
- <p><b>ASUNTO: INFORME TÉCNICO FAVORABLE PARA REVISIÓN Y APROBACIÓN DE ANTEPROYECTO DE SUBDIVISIÓN PREDIAL DE DOS A DIEZ LOTES CON OBRAS, DENOMINADO "${esc(v('proyectoNombre'))}" (eGOB ${esc(v('egob'))})</b></p>
- <p>De mi consideración:</p>
- <p>En relación con el procedimiento administrativo signado con el trámite Nro. ${esc(v('egob'))} para el otorgamiento de aprobación de anteproyecto de Subdivisión Predial de dos a diez lotes con obras denominado "${esc(v('proyectoNombre'))}" ubicado en la calle ${esc(v('direccion'))}, barrio ${esc(v('barrio'))}, Zona de planeamiento ${esc(pit)}, parroquia ${esc(par)} de la ciudad de Riobamba, de propiedad de ${esc(t)} ${esc(owners)} del predio con clave catastral ${esc(v('catClave'))}; emito el <b>INFORME TÉCNICO FAVORABLE</b>.</p>
- <h2>ANTECEDENTES</h2>
- <p><b>1.</b> En el expediente de fojas ${esc(v('gFojas'))} carpeta ${esc(v('gCarpeta'))}, consta ficha registral Nro. ${esc(v('gFicha'))}, certificado Nro. ${esc(v('gCert'))}, Ref.: ${esc(v('gRef'))} el ${esc(dateLong(v('gFecha')))}, del cual se desprende que ${esc(t)} ${esc(owners)} ${nl(v('textoGrav'))}, con una superficie de ${fmt(num('areaGrav'))} metros cuadrados y cuyos linderos y dimensiones son: ${nl(v('linderos'))}</p>
- <p><b>2.</b> En el expediente de fojas ${esc(v('iFojas'))} carpeta ${esc(v('iCarpeta'))}, consta el Informe Predial de Regulación de Uso de Suelo, IPRUS Nro. ${esc(v('nroIprus'))}, suscrito por ${esc(v('tecnicoIprus'))}, quien certifica una superficie de ${fmt(num('areaIprus'))} m².</p>
- <p><b>3.</b> En el expediente de foja ${esc(v('epFojas'))} carpeta ${esc(v('epCarpeta'))}, consta el ${esc(v('epTipo'))} de Agua Potable y Alcantarillado Nro. ${esc(v('epOficio'))}, con fecha ${esc(dateLong(v('epFecha')))}, emitido por ${esc(v('epTecnico'))} y solicitado por ${esc(v('epSolicita'))}. ${nl(v('epDatos'))}</p>
- <p><b>4.</b> En el expediente de foja ${esc(v('eeFojas'))} carpeta ${esc(v('eeCarpeta'))}, consta el Informe de Factibilidad de Servicio para Subdivisión Predial Oficio Nro. EERSA-DIC-${esc(v('eeOficio'))}-OF, con fecha ${esc(dateLong(v('eeFecha')))}, emitido por ${esc(v('eeTecnico'))}. ${nl(v('eeDatos'))}</p>
- <p><b>5.</b> En el expediente de foja ${esc(v('cntFojas'))} carpeta ${esc(v('cntCarpeta'))}, consta el Certificado de Factibilidad CNTEP-RG3-CH-TEC-${esc(v('cntOficio'))}-O, con fecha ${esc(dateLong(v('cntFecha')))}, emitido por ${esc(v('cntTecnico'))}. ${nl(v('cntDatos'))}</p>
- <p><b>6.</b> En el expediente de foja ${esc(v('pFojas'))} carpeta ${esc(v('pCarpeta'))}, consta el pago de impuesto predial del ${nl(v('datosImpuestoPredial'))}</p>
- <p><b>7.</b> En el expediente de foja ${esc(v('rFojas'))} carpeta ${esc(v('rCarpeta'))}, consta el certificado Registro Único de Contribuyentes de ${esc(proy)} con RUC/Cédula: ${esc(v('rucProy'))}${datosRuc}.</p>
- <p><b>8.</b> En el expediente de foja ${esc(v('patFojas'))} carpeta ${esc(v('patCarpeta'))}, consta el impuesto patente actividades económicas del ${nl(v('datosPatente'))}</p>
- <h2>INFORME TÉCNICO</h2>
- <h3>1. UBICACIÓN:</h3>
- <p>El bien inmueble sobre el que solicita la revisión y aprobación de Subdivisión Predial de dos a diez lotes con obras, denominado "${esc(v('proyectoNombre'))}", el inmueble ubicado en la calle ${esc(v('direccion'))}, barrio ${esc(v('barrio'))}, Zona de planeamiento ${esc(pit)}, parroquia ${esc(par)} de la ciudad de Riobamba, de propiedad de ${esc(t)} ${esc(owners)}<br><b>Clave catastral:</b> ${esc(v('catClave'))}</p>
- <h3>2. LINDEROS GENERALES:</h3>
- <p>Los linderos, dimensiones y área total del terreno se establecen en base a la orientación del predio las cuales concuerdan con Informe Predial de Regulación de Uso de Suelo, Nro. ${esc(v('nroIprus'))} suscrito por el ${esc(v('tecnicoIprus'))} Técnico Coordinador del IPRUS, quien certifica que el lote de ${esc(t)} ${esc(owners)} tiene un predio con una superficie de ${fmt(num('areaIprus'))} según planimetría presentada.</p>
- <p>${nl(v('linderos'))}</p>
- <p><b>Área Total:</b> ${fmt(num('areaIprus'))} m²</p>
- <h3>3. PROPUESTA DEL PROYECTO:</h3>
- <p>El proyecto se realiza con base en los ejes viales proyectados y aprobados para el sector: ${nl(v('datosTecnicos'))}. Las condicionantes de zonificación para la habilitación del suelo se certifican en IPRUS Nro. ${esc(v('nroIprus'))} eGOB ${esc(v('egobIprus'))}</p>
- <table>
-  <tr><th colspan="4">ZONA DE PLANEAMIENTO ${esc(pit)}</th></tr>
-  <tr><td>Implantación</td><td>${esc(imp)}</td><td>Uso Principal</td><td>${esc(uso)}</td></tr>
-  <tr><th colspan="2">HABILITACIÓN DE SUELO</th><th colspan="2">EDIFICABILIDAD</th></tr>
-  <tr><td>Lote Mínimo</td><td>${esc(lm)}</td><td>Nro. de Pisos</td><td>${esc(pisos)}</td></tr>
-  <tr><td>Frente Mínimo</td><td>${esc(fm)}</td><td>Retiro Frontal</td><td>${esc(rf)}</td></tr>
-  <tr><td>COS PB %</td><td>${esc(cosPB)}</td><td>Retiro Lateral</td><td>${esc(rl)}</td></tr>
-  <tr><td>COS TOTAL %</td><td>${esc(cosT)}</td><td>Retiro Posterior</td><td>${esc(rp)}</td></tr>
- </table>
- <h3>4. DESCRIPCIÓN DE LOTEAMIENTO</h3><p>El predio se propone subdividir en ${L} lotes.</p>${lotTable()}
- <h3>5. LINDEROS Y DIMENSIONES:</h3>
- <p>Se propone la urbanización en ${esc(Ltxt)} lotes, cuyos linderos y dimensiones se encuentran detallados en el formulario de revisión de las reglas técnicas de anteproyecto de subdivisión de dos a diez predios con obras, Nro. FRM – SCO – R - 003, el cual está de acuerdo con los planos y la memoria descriptiva, suscritos por Arq. ${esc(proy)} proyectista, los cuales concuerdan con planos.</p>
- <p><b><i>Nota: Los linderos y dimensiones son de exclusiva responsabilidad del proyectista y/o propietario.</i></b></p>
- <h3>6. PROPUESTA DE RETIROS Y ADOSAMIENTOS</h3><p>Implantación ${esc(imp)} con retiro frontal ${esc(rf)}, lateral ${esc(rl)} y posterior ${esc(rp)}. ${nl(v('retirosExtra'))}</p>
- <h3>7. PROPUESTA DE VÍAS</h3><p>${nl(vias)}</p>
- <h3>8. VÍAS Y AFECTACIÓN VIAL</h3><p>El predio ${v('presentaAfectacion')==='Sí'?'sí':'no'} presenta afectación vial. ${nl(v('afExtra'))}</p>
- <h3>9. ÁREA VERDE Y EQUIPAMIENTO COMUNITARIO:</h3><p>${nl(v('memoria'))} ${nl(v('verdeExtra'))}</p>
- <h3>10. CUADRO DE ÁREAS</h3>${areaTable()}
- <h3>11. INFRAESTRUCTURA BÁSICA</h3>
- <p>El predio dispone de los servicios básicos instalados, pero dispone de las factibilidades correspondientes para realizar los estudios para la dotación de los mismos conforme lo certificado en los siguientes documentos presentados por el administrado:</p>
- <ul style="margin-top:0;padding-left:24px">
-  <li style="margin-bottom:8pt;text-align:justify">En el expediente de foja ${esc(v('epFojas'))} carpeta ${esc(v('epCarpeta'))}, consta el ${esc(v('epTipo'))} de Agua Potable y Alcantarillado Nro. ${esc(v('epOficio'))} Factibilidad de servicios de agua potable y Alcantarillado, con fecha el ${esc(dateLong(v('epFecha')))}; emitida por la ${esc(v('epTecnico'))} Técnico/a de Ingeniería y Solicitado por ${esc(v('epSolicita'))} de propiedad del predio se encuentra ubicado en la ${esc(v('direccion'))}, "${esc(v('proyectoNombre'))}" del sector ${esc(v('barrio'))}, parroquia ${esc(par)}. ${nl(v('epDatos'))}</li>
-  <li style="margin-bottom:8pt;text-align:justify">En el expediente de foja ${esc(v('eeFojas'))} carpeta ${esc(v('eeCarpeta'))}, consta el Informe de Factibilidad de Servicio para Subdivisión Predial Oficio Nro. EERSA-DIC-${esc(v('eeOficio'))}-OF, con fecha el ${esc(dateLong(v('eeFecha')))}; emitida por el ${esc(v('eeTecnico'))} Director de Ingeniería y Construcciones, encargado EERSA; de propiedad de ${esc(owners)}; ubicado en el sector ${esc(v('barrio'))}, Parroquia ${esc(par)} de la ciudad de Riobamba. ${nl(v('eeDatos'))}</li>
-  <li style="margin-bottom:8pt;text-align:justify">En el expediente de foja ${esc(v('cntFojas'))} carpeta ${esc(v('cntCarpeta'))}, consta el Certificado de Factibilidad CNTEP-RG3-CH-TEC-${esc(v('cntOficio'))}-O, con fecha ${esc(dateLong(v('cntFecha')))}; emitida por el ${esc(v('cntTecnico'))} Jefe Técnico Corporación Nacional de Telecomunicaciones CNT EP Chimborazo; para la "${esc(v('proyectoNombre'))}" de propiedad de ${esc(owners)}; ubicada en la Parroquia ${esc(par)} a realizarse en Riobamba, calles, ${esc(v('direccion'))}; para el No de Líneas ${esc(v('cntLineas'))}. ${nl(v('cntDatos'))}</li>
- </ul>
- <h3>12. OBSERVACIONES Y RECOMENDACIONES PARA APROBACIÓN DEL PROYECTO DEFINITIVO</h3>
- <p>Para la propuesta de Subdivisión Predial de dos a diez lotes con obras, denominado "${esc(v('proyectoNombre'))}" de propiedad de ${esc(t)} ${esc(owners)}, se emiten las siguientes recomendaciones a fin de que sean consideradas e incluidas en el proyecto definitivo:</p>
- <p>- Adjuntar todos los requisitos establecidos en el Artículo 53 de la ordenanza 016-2023. En lo que respecta a los requisitos para el Otorgamiento de Licencias Urbanísticas de Subdivisión de dos a diez predios que requieran la realización de obras de infraestructura básica<br>- Verificar que el proyecto técnico cumpla con los parámetros establecidos en el Artículo 54 de la Ordenanza 016-2023, referente al: Contenido de la propuesta técnica de Subdivisión de dos a diez predios que requieran la realización de obras de infraestructura básica.</p>${recomExtra}
- <h3>13. CONCLUSIÓN</h3>
- <p>De conformidad con el artículo 39 de la Ordenanza 016-2023, se emite <b>INFORME TÉCNICO FAVORABLE</b> para revisión y aprobación de Subdivisión Predial de dos a diez lotes con obras, denominado "${esc(v('proyectoNombre'))}", en el inmueble ubicado en la calle ${esc(v('direccion'))}, barrio ${esc(v('barrio'))}, Zona de planeamiento ${esc(pit)}, parroquia ${esc(par)} de la ciudad de Riobamba, de propiedad de ${esc(t)} ${esc(owners)} del predio con clave catastral ${esc(v('catClave'))}. En tal virtud, se solicita muy comedidamente se sirva revisar la documentación anexa y de considerarlo procedente, disponer la continuación del trámite conforme a la normativa vigente.</p>
- <p><b><i>El presente informe técnico está emitido con base en los documentos detallados en los antecedentes, siendo la veracidad de los mismos, responsabilidad de quien los suscribe.</i></b></p>
- <p><b>${esc(technicianName())}</b><br>${esc(technicianCargo())}</p><p><u>Adjunto:</u><br>${anexosHtml(true)}</p>`;
- paginateReport(reportHtml);
- $('egobText').textContent=`De mi consideración
-
-En relación con el procedimiento administrativo signado con el trámite Nro. ${v('egob')} para el otorgamiento de aprobación de anteproyecto de Subdivisión Predial de dos a diez lotes con obras denominado "${v('proyectoNombre')}" ubicado en la calle ${v('direccion')}, barrio ${v('barrio')}, Zona de planeamiento ${pit}, parroquia ${par} de la ciudad de Riobamba, de propiedad de ${t} ${owners} del predio con clave catastral ${v('catClave')}; al respecto, de conformidad con el artículo 39 de la Ordenanza 016-2023, emito el INFORME TÉCNICO FAVORABLE contenido en MEMORANDO Nro. ${memo}.
-
-En virtud de lo establecido en el artículo 39 de la Ordenanza 016-2023, solicito que, por su intermedio, se remita a la Dirección de Procuraduría Institucional para que se complemente con el informe legal conforme MEMORANDO Nro. GADMR-PROC-2026-0252-M, junto con su respectiva propuesta de resolución administrativa.
-
-Con sentimientos de estima y consideración.`;
+  calc();
+  if(!state.templateRows.length){$('report').innerHTML='<div class="card">No se ha cargado la plantilla CSV.</div>';$('egobText').textContent='';return}
+  paginateReport(renderDestination('informe',false));
+  $('egobText').textContent=renderDestination('egob',true)
 }
-function snapshot(){const d={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)d[el.id]=el.type==='checkbox'?el.checked:el.value});d.owners=state.owners;d.proxies=state.proxies;d.lots=lotData().map(x=>x.a);d.anexos=ensureAnexos().map(x=>({...x}));return d}
-function applySnapshot(d){
- const saved=Object.assign({},d||{});
- if(saved.proyectistaManualToggle && saved.proyectistaManual){saved.proyectistaSelect=saved.proyectistaManual}
- else if(saved.proyectistaSelect!=null && /^\d+$/.test(String(saved.proyectistaSelect))){const p=state.professionals[Number(saved.proyectistaSelect)];if(p)saved.proyectistaSelect=p.nombre}
- document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&saved[el.id]!=null){if(el.type==='checkbox')el.checked=!!saved[el.id];else el.value=saved[el.id]}});
- if(Array.isArray(saved.owners)&&saved.owners.length)state.owners=saved.owners;if(Array.isArray(saved.proxies))state.proxies=saved.proxies;if(Array.isArray(saved.anexos)&&saved.anexos.length)state.anexos=saved.anexos;
- renderOwners();renderProxies();renderAnexos();syncProfessional();updateZones();if(saved.catZona)$('catZona').value=saved.catZona;syncCatastral();renderLots();if(saved.lots)document.querySelectorAll('[data-lot]').forEach((el,i)=>el.value=saved.lots[i]??'');renderPit();calc();updateNroButton();renderReport()
-}
-function guardarFormulario(show=true){localStorage.setItem('ALLPA_SUBDIVISION_APROBATORIO_V3',JSON.stringify(snapshot()));if(show)notify('Informe guardado.')}
-function nuevoFormulario(){if(confirm('¿Crear un formulario nuevo?')){localStorage.removeItem('ALLPA_SUBDIVISION_APROBATORIO_V3');location.reload()}}
+
+function snapshot(){const d={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)d[el.id]=el.type==='checkbox'?el.checked:el.value});d.owners=state.owners;d.proxies=state.proxies;d.lots=lotData().map(x=>x.a);return d}
+function applySnapshot(d){document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&d[el.id]!=null){if(el.type==='checkbox')el.checked=!!d[el.id];else el.value=d[el.id]}});if(Array.isArray(d.owners)&&d.owners.length)state.owners=d.owners;if(Array.isArray(d.proxies))state.proxies=d.proxies;renderOwners();renderProxies();setProfessionalManual(!!$('proyectistaManualToggle').checked);updateZones();if(d.catZona)$('catZona').value=d.catZona;syncCatastral();renderLots();if(d.lots)document.querySelectorAll('[data-lot]').forEach((el,i)=>el.value=d.lots[i]??'');renderPit();calc();updateNroButton();renderReport()}
+function guardarFormulario(show=true){localStorage.setItem('ALLPA_SUBDIVISION_APROBATORIO_V4_CSV',JSON.stringify(snapshot()));if(show)notify('Informe guardado.')}
+function nuevoFormulario(){if(confirm('¿Crear un formulario nuevo?')){localStorage.removeItem('ALLPA_SUBDIVISION_APROBATORIO_V4_CSV');location.reload()}}
 function asignarNumero(){const x=prompt('Ingrese el Nro. del Informe Técnico Aprobatorio:',v('ita'));if(x!==null){$('ita').value=x.trim();updateNroButton();renderReport()}}
 function updateNroButton(){$('nroBtn').textContent='NRO. '+(v('ita')||'—')}
 async function copyEgob(){try{await navigator.clipboard.writeText($('egobText').textContent);notify('Texto eGOB copiado.')}catch(e){notify('Seleccione y copie el texto manualmente.')}}
@@ -652,21 +445,21 @@ function bind(){
  $('catParro').addEventListener('change',updateZones);$('catZona').addEventListener('change',syncCatastral);
  ['catProv','catCant','catSect','catPolg','catPred','claveManual'].forEach(id=>$(id).addEventListener('input',syncCatastral));
  $('claveManualToggle').addEventListener('change',()=>{$('claveManualWrap').classList.toggle('hidden',!$('claveManualToggle').checked);syncCatastral()});
- $('proyectistaSelect').addEventListener('input',syncProfessional);
  $('proyectistaSelect').addEventListener('change',syncProfessional);
+ $('proyectistaManualToggle').addEventListener('change',e=>setProfessionalManual(e.target.checked));
  $('epSolicita').addEventListener('input',()=>{$('epSolicita').dataset.manual='1'});
  $('nLotes').addEventListener('change',renderLots);
  document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>{if(el.id!=='epSolicita')renderReport()}));
 }
 async function init(){
  try{await authGuard()}catch(e){}
- state.owners=[{nombre:'',doc:''}];renderOwners();renderProxies();ensureAnexos();renderAnexos();syncEpSolicitante();
+ state.owners=[{nombre:'',doc:''}];renderOwners();renderProxies();syncEpSolicitante();
  for(let i=2;i<=10;i++)$('nLotes').insertAdjacentHTML('beforeend',`<option>${i}</option>`);
  $('fechaEmision').value=new Date().toISOString().slice(0,10);
  bind();
- await Promise.all([loadPit(),loadCatastral(),loadProfessionals()]);
+ await Promise.all([loadTemplate(),loadPit(),loadCatastral(),loadProfessionals()]);
  renderLots();initMiniMap();
- const saved=localStorage.getItem('ALLPA_SUBDIVISION_APROBATORIO_V3');if(saved){try{applySnapshot(JSON.parse(saved))}catch(e){}}
+ const saved=localStorage.getItem('ALLPA_SUBDIVISION_APROBATORIO_V4_CSV');if(saved){try{applySnapshot(JSON.parse(saved))}catch(e){}}
  updateNroButton();renderReport();
 }
 init();
