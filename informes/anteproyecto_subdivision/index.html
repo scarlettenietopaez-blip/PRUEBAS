@@ -26,8 +26,8 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
 .header-tool{height:42px;min-width:42px;padding:0 11px;border:1px solid #ffffff55;background:#0b5a83}
 .header-tool.icon{font-size:22px}
 .header-tool.nro{background:#fff;color:#0a4c73;min-width:88px}
-main{height:calc(100vh - 68px);padding:12px 14px;overflow:hidden}
-.grid-main{height:100%;display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px}
+main{height:calc(100vh - 68px);min-height:0;padding:12px 14px;overflow:hidden}
+.grid-main{height:100%;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;overflow:hidden}
 aside{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;scrollbar-gutter:stable}
 .card{background:#fff;border:1px solid var(--linea);border-radius:12px;box-shadow:var(--sombra);padding:14px}
 .side-nav{display:grid;grid-template-columns:38px 1fr 38px;gap:8px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #d2deea;border-radius:14px;background:#fff}
@@ -36,11 +36,11 @@ aside{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;fl
 .dots{display:flex;justify-content:center;gap:6px;margin-top:4px}.dot{width:7px;height:7px;border-radius:50%;background:#b7c7d5}.dot.active{width:19px;border-radius:999px;background:var(--rojo)}
 .side-widget{display:none;min-height:0;overflow:visible}.side-widget.active{display:block}
 .side-widget h2,.tab h2{font-size:15px;color:var(--azul);text-transform:uppercase;margin:0 0 12px}
-section.right{height:100%;min-width:0;display:flex;flex-direction:column}
-.tabs{display:flex;gap:8px;flex:0 0 auto;margin-bottom:10px;padding:7px 8px 9px;border-radius:18px;background:#edf3f7}
-.tab-btn{opacity:.68;border-bottom:4px solid transparent}.tab-btn.active{opacity:1;background:var(--azul3);border-bottom-color:#d91f3d}
-.content-scroll{flex:1;min-height:0;overflow-y:scroll;overflow-x:auto;padding-right:8px;padding-bottom:24px;scrollbar-gutter:stable}
-.tab{display:none}.tab.active{display:block}
+section.right{height:100%;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.tabs{position:relative;z-index:20;display:flex;gap:8px;flex:0 0 auto;margin-bottom:10px;padding:7px 8px 9px;border-radius:18px;background:#edf3f7}
+.tab-btn{position:relative;z-index:21;opacity:.68;border-bottom:4px solid transparent;pointer-events:auto}.tab-btn.active{opacity:1;background:var(--azul3);border-bottom-color:#d91f3d}
+.content-scroll{position:relative;z-index:1;flex:1 1 0;height:0;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;padding-right:8px;padding-bottom:24px;scrollbar-gutter:stable;overscroll-behavior:contain}
+.tab{display:none;position:relative;pointer-events:none}.tab.active{display:block;pointer-events:auto}
 .section-title{background:#f8fafc;border-left:4px solid var(--rojo);padding:9px 12px;margin:16px 0 10px;font-weight:900;color:var(--azul);text-transform:uppercase}
 label{display:block;margin-bottom:5px;font-size:10px;font-weight:800;color:#344054;text-transform:uppercase}
 input,select,textarea{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--texto);font:inherit}
@@ -72,12 +72,19 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 .zone-planning-table td:nth-child(2),.zone-planning-table td:nth-child(4){text-align:center}
 .zone-planning-table th{text-align:center;font-weight:700}
 .signature-block{margin-top:42pt}
-.report-source{position:absolute;left:-99999px;visibility:hidden;width:210mm}
+.report-source{position:fixed;left:-100000px;top:0;visibility:hidden;pointer-events:none;width:210mm;height:auto;overflow:visible}
 .map-modal{position:fixed;inset:0;background:#0008;z-index:1000;display:none;place-items:center;padding:20px}.map-modal.open{display:grid}.map-modal-box{width:min(1000px,95vw);background:#fff;border-radius:16px;padding:12px}.map-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:900;color:var(--azul)}#pitMapModalCanvas{height:70vh;border-radius:12px}
 .alert{position:fixed;right:18px;bottom:18px;z-index:1500;max-width:420px;padding:10px 12px;border-radius:10px;background:#fff7e6;border:1px solid #ffe0a3;color:#664500}
 @page{size:A4;margin:0}
 @media(max-width:1000px){html,body{height:auto;overflow:auto}main{height:auto;overflow:visible}.grid-main{grid-template-columns:1fr}.project-prof-row,.row,.row3,.kpis,.catastral-info{grid-template-columns:1fr}.catastral-line{grid-template-columns:repeat(4,1fr)}aside,section.right,.content-scroll{height:auto;overflow:visible}}
 @media print{header,aside,.tabs,.egob-panel,.pdf-toolbar,.no-print{display:none!important}html,body,main,.grid-main,section.right,.content-scroll{height:auto;overflow:visible;margin:0;padding:0;background:#fff}.grid-main{display:block}.tab{display:none!important}#tab-vista{display:block!important}.report-page{margin:0;box-shadow:none;page-break-after:always}.report-page:last-child{page-break-after:auto}}
+
+.content-scroll::-webkit-scrollbar{width:12px}
+.content-scroll::-webkit-scrollbar-track{background:#e7edf3;border-radius:8px}
+.content-scroll::-webkit-scrollbar-thumb{background:#8ba0b4;border-radius:8px;border:2px solid #e7edf3}
+.content-scroll::-webkit-scrollbar-thumb:hover{background:#6f879d}
+.content-scroll{scrollbar-width:auto;scrollbar-color:#8ba0b4 #e7edf3}
+
 </style>
 </head>
 <body>
@@ -280,7 +287,30 @@ function technicianCargo(){return String(profile?.firma_cargo||profile?.cargo||'
 
 function sideShow(i){state.sideIndex=(i+2)%2;['widget-identificacion','widget-pit'].forEach((id,j)=>$(id).classList.toggle('active',j===state.sideIndex));document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active',j===state.sideIndex));$('sideTitle').textContent=state.sideIndex===0?'1. Identificación del informe':'2. Detalle del código PIT';if(state.sideIndex===1)setTimeout(initMiniMap,50)}
 function sidePrev(){sideShow(state.sideIndex-1)} function sideNext(){sideShow(state.sideIndex+1)}
-function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelector(`[data-tab="${id}"]`)?.classList.add('active');if(id==='tab-vista')renderReport()}
+function showTab(id){
+  const target=$(id);
+  if(!target)return;
+
+  document.querySelectorAll('.tab').forEach(x=>{
+    x.classList.remove('active');
+    x.setAttribute('aria-hidden','true');
+  });
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+
+  target.classList.add('active');
+  target.setAttribute('aria-hidden','false');
+  document.querySelector(`[data-tab="${id}"]`)?.classList.add('active');
+
+  const scroller=document.querySelector('.content-scroll');
+  if(scroller){
+    scroller.scrollTop=0;
+    scroller.scrollLeft=0;
+    // Fuerza el recálculo de layout después de cambiar display:none/block.
+    void scroller.offsetHeight;
+  }
+
+  if(id==='tab-vista')requestAnimationFrame(()=>renderReport());
+}
 
 function addOwner(nombre='',doc=''){state.owners.push({nombre,doc});renderOwners();syncEpSolicitante();renderReport()}
 function removeOwner(i){state.owners.splice(i,1);if(!state.owners.length)state.owners=[{nombre:'',doc:''}];renderOwners();syncEpSolicitante();renderReport()}
@@ -579,6 +609,21 @@ function asignarNumero(){const x=prompt('Ingrese el Nro. del Informe Técnico Ap
 function updateNroButton(){$('nroBtn').textContent='NRO. '+(v('ita')||'—')}
 async function copyEgob(){try{await navigator.clipboard.writeText($('egobText').textContent);notify('Texto eGOB copiado.')}catch(e){notify('Seleccione y copie el texto manualmente.')}}
 
+
+function installMainScrollGuard(){
+  const scroller=document.querySelector('.content-scroll');
+  if(!scroller)return;
+  scroller.addEventListener('wheel',e=>{
+    const el=e.target;
+    const isTextArea=el && el.tagName==='TEXTAREA';
+    const textareaCanScroll=isTextArea && el.scrollHeight>el.clientHeight;
+    if(textareaCanScroll)return;
+    const before=scroller.scrollTop;
+    scroller.scrollTop+=e.deltaY;
+    if(scroller.scrollTop!==before)e.preventDefault();
+  },{passive:false});
+}
+
 function bind(){
  $('pitSelect').addEventListener('change',renderPit);
  $('catParro').addEventListener('change',updateZones);$('catZona').addEventListener('change',syncCatastral);
@@ -595,6 +640,7 @@ async function init(){
  for(let i=2;i<=10;i++)$('nLotes').insertAdjacentHTML('beforeend',`<option>${i}</option>`);
  $('fechaEmision').value=new Date().toISOString().slice(0,10);
  bind();
+ installMainScrollGuard();
  await Promise.all([loadTemplate(),loadPit(),loadCatastral(),loadProfessionals()]);
  renderLots();initMiniMap();
  const saved=localStorage.getItem('ALLPA_SUBDIVISION_APROBATORIO_V4_CSV');if(saved){try{applySnapshot(JSON.parse(saved))}catch(e){}}
