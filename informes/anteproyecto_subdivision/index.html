@@ -55,9 +55,9 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{padding:10px;border:1px solid var(--linea);border-radius:10px;background:#f8fafc}
 .egob-panel{background:#fff;border:1px solid var(--linea);border-radius:12px;box-shadow:var(--sombra);margin-bottom:12px;overflow:hidden}.egob-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#eef4f8;border-bottom:1px solid var(--linea)}.egob-head h3{margin:0;color:#153652;font-size:12px}.egob-body{padding:14px;font-family:Arial,sans-serif;font-size:12pt;line-height:1.45;white-space:pre-wrap;color:#111}
 .pdf-toolbar{position:sticky;top:0;z-index:4;display:flex;justify-content:flex-end;gap:8px;padding:4px 0 8px;background:var(--gris)}.pdf-toolbar button{background:#17704e}
-.report-page{position:relative;width:210mm;min-height:297mm;margin:0 auto 14px;background:#fff;box-shadow:0 2px 10px #0002;overflow:hidden;font-family:Arial,sans-serif;font-size:12pt;line-height:1.35;color:#111}
+.report-page{position:relative;width:210mm;height:297mm;min-height:297mm;margin:0 auto 14px;background:#fff;box-shadow:0 2px 10px #0002;overflow:hidden;font-family:Arial,sans-serif;font-size:12pt;line-height:1.35;color:#111}
 .report-page-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}
-.report-page-inner{position:relative;z-index:1;padding:25.4mm;min-height:297mm}
+.report-page-inner{position:relative;z-index:1;width:100%;height:297mm;min-height:0;padding:25.4mm;overflow:hidden}
 .report-page-inner *{font-family:Arial,sans-serif!important;font-size:12pt!important}
 .report-page-inner h2{border-bottom:1px solid #333;padding-bottom:3pt}
 .report-page-inner h2,.report-page-inner h3{font-weight:700;margin:10pt 0 5pt}
@@ -72,18 +72,28 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 .zone-planning-table td:nth-child(2),.zone-planning-table td:nth-child(4){text-align:center}
 .zone-planning-table th{text-align:center;font-weight:700}
 .signature-block{margin-top:42pt}
-.report-source{position:fixed;left:-100000px;top:0;visibility:hidden;pointer-events:none;width:210mm;height:auto;overflow:visible}
+.report-source{position:fixed;left:-100000px;top:0;visibility:hidden;pointer-events:none;width:159.2mm;height:auto;overflow:visible;font-family:Arial,sans-serif;font-size:12pt;line-height:1.35;color:#111}
 .map-modal{position:fixed;inset:0;background:#0008;z-index:1000;display:none;place-items:center;padding:20px}.map-modal.open{display:grid}.map-modal-box{width:min(1000px,95vw);background:#fff;border-radius:16px;padding:12px}.map-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:900;color:var(--azul)}#pitMapModalCanvas{height:70vh;border-radius:12px}
 .alert{position:fixed;right:18px;bottom:18px;z-index:1500;max-width:420px;padding:10px 12px;border-radius:10px;background:#fff7e6;border:1px solid #ffe0a3;color:#664500}
 @page{size:A4;margin:0}
 @media(max-width:1000px){html,body{height:auto;overflow:auto}main{height:auto;overflow:visible}.grid-main{grid-template-columns:1fr}.project-prof-row,.row,.row3,.kpis,.catastral-info{grid-template-columns:1fr}.catastral-line{grid-template-columns:repeat(4,1fr)}aside,section.right,.content-scroll{height:auto;overflow:visible}}
-@media print{header,aside,.tabs,.egob-panel,.pdf-toolbar,.no-print{display:none!important}html,body,main,.grid-main,section.right,.content-scroll{height:auto;overflow:visible;margin:0;padding:0;background:#fff}.grid-main{display:block}.tab{display:none!important}#tab-vista{display:block!important}.report-page{margin:0;box-shadow:none;page-break-after:always}.report-page:last-child{page-break-after:auto}}
+@media print{header,aside,.tabs,.egob-panel,.pdf-toolbar,.no-print{display:none!important}html,body,main,.grid-main,section.right,.content-scroll{height:auto;overflow:visible;margin:0;padding:0;background:#fff}.grid-main{display:block}.tab{display:none!important}#tab-vista{display:block!important}.report-page{width:210mm!important;height:297mm!important;min-height:297mm!important;margin:0!important;box-shadow:none!important;overflow:hidden!important;break-after:page;page-break-after:always}.report-page:last-child{page-break-after:auto}}
 
 .content-scroll::-webkit-scrollbar{width:12px}
 .content-scroll::-webkit-scrollbar-track{background:#e7edf3;border-radius:8px}
 .content-scroll::-webkit-scrollbar-thumb{background:#8ba0b4;border-radius:8px;border:2px solid #e7edf3}
 .content-scroll::-webkit-scrollbar-thumb:hover{background:#6f879d}
 .content-scroll{scrollbar-width:auto;scrollbar-color:#8ba0b4 #e7edf3}
+
+
+.report-source .report-page-inner{
+  position:static!important;
+  width:159.2mm!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
 
 </style>
 </head>
@@ -254,7 +264,7 @@ textarea{min-height:82px;resize:vertical}.field{margin-bottom:11px}.row{display:
 
  <div id="tab-vista" class="tab">
   <div class="egob-panel"><div class="egob-head"><h3>Texto para copiar en eGOB</h3><button onclick="copyEgob()">Copiar texto</button></div><div id="egobText" class="egob-body"></div></div>
-  <div class="pdf-toolbar no-print"><button onclick="renderReport()">Actualizar vista</button><button onclick="window.print()">Generar / Guardar PDF</button></div>
+  <div class="pdf-toolbar no-print"><button onclick="renderReport(true)">Actualizar vista</button><button onclick="printReport()">Generar / Guardar PDF</button></div>
   <div id="report"></div><div id="reportSource" class="report-source"></div>
  </div>
  </div>
@@ -271,7 +281,7 @@ const SUPABASE_KEY='sb_publishable_oARH0ZQa0_d8w_dkYYd1dw_NlWSUn9i';
 const TEMPLATE_URL='data/anteproyecto_subdivision_plantilla.csv';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'allpa-phdu-auth-v1'}});
 let profile=null;
-const state={sideIndex:0,pitItems:[],catastralBase:[],owners:[],proxies:[],professionals:[],templateRows:[],attachments:[]};
+const state={sideIndex:0,pitItems:[],catastralBase:[],owners:[],proxies:[],professionals:[],templateRows:[],attachments:[],reportDirty:true,reportRendering:false};
 let miniMap=null,modalMap=null;
 const $=id=>document.getElementById(id);
 const v=id=>($(id)?.value||'').trim();
@@ -305,11 +315,14 @@ function showTab(id){
   if(scroller){
     scroller.scrollTop=0;
     scroller.scrollLeft=0;
-    // Fuerza el recálculo de layout después de cambiar display:none/block.
     void scroller.offsetHeight;
   }
 
-  if(id==='tab-vista')requestAnimationFrame(()=>renderReport());
+  if(id==='tab-vista'){
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>renderReport(true));
+    });
+  }
 }
 
 function addOwner(nombre='',doc=''){state.owners.push({nombre,doc});renderOwners();syncEpSolicitante();renderReport()}
@@ -505,100 +518,166 @@ function makeReportPage(){
   const p=document.createElement('div');
   p.className='report-page';
   p.innerHTML='<img class="report-page-bg" src="assets/fondo_institucional.png" alt=""><div class="report-page-inner"></div>';
-  return p
+  return p;
 }
 function newReportPage(report){
-  const page=makeReportPage(),inner=page.querySelector('.report-page-inner');
+  const page=makeReportPage();
+  const inner=page.querySelector('.report-page-inner');
   report.appendChild(page);
   return inner;
 }
-function reportMaxHeight(){return (297-50.8)*(96/25.4)}
-function fits(inner,max){return inner.scrollHeight<=max+1}
+function fitsPage(inner){
+  return inner.scrollHeight<=inner.clientHeight+1;
+}
+function nodeOwnHeight(node){
+  const probe=document.createElement('div');
+  probe.style.cssText='position:fixed;left:-100000px;top:0;width:159.2mm;visibility:hidden;pointer-events:none;font-family:Arial,sans-serif;font-size:12pt;line-height:1.35;';
+  const c=node.cloneNode(true);
+  probe.appendChild(c);
+  document.body.appendChild(probe);
+  const h=c.getBoundingClientRect().height;
+  probe.remove();
+  return h;
+}
+function splitLongParagraph(node,report,inner){
+  // Se usa solo cuando el párrafo por sí solo supera una página.
+  // Para conservar estabilidad de paginación, se divide por palabras.
+  const text=node.textContent||'';
+  const words=text.split(/\s+/).filter(Boolean);
+  let part=node.cloneNode(false);
+  part.textContent='';
+  inner.appendChild(part);
+  let buffer=[];
 
-function splitParagraphToPages(node,report,inner,max){
-  const html=node.innerHTML;
-  const tokens=html.includes('<br') ? html.split(/(<br\s*\/?>)/i) : html.split(/(\s+)/);
-  let current=node.cloneNode(false),buffer='';
-  inner.appendChild(current);
-  for(const token of tokens){
-    buffer+=token;
-    current.innerHTML=buffer;
-    if(!fits(inner,max)){
-      buffer=buffer.slice(0,-token.length);
-      current.innerHTML=buffer;
-      if(!buffer.trim())current.remove();
+  for(const word of words){
+    buffer.push(word);
+    part.textContent=buffer.join(' ');
+    if(!fitsPage(inner)){
+      buffer.pop();
+      part.textContent=buffer.join(' ');
+      if(!part.textContent.trim())part.remove();
+
       inner=newReportPage(report);
-      current=node.cloneNode(false);
-      buffer=token.replace(/^\s+/,'');
-      current.innerHTML=buffer;
-      inner.appendChild(current);
+      part=node.cloneNode(false);
+      buffer=[word];
+      part.textContent=word;
+      inner.appendChild(part);
     }
   }
   return inner;
 }
-function splitTableToPages(table,report,inner,max){
-  const rows=[...table.rows];
-  if(!rows.length){inner.appendChild(table.cloneNode(true));return inner}
-  const headerRows=[];
-  for(const r of rows){
-    if(r.parentElement?.tagName==='THEAD' || (headerRows.length===0 && [...r.cells].every(c=>c.tagName==='TH'))) headerRows.push(r);
+function splitTableByRows(table,report,inner){
+  const allRows=[...table.rows];
+  if(!allRows.length){
+    inner.appendChild(table.cloneNode(true));
+    return inner;
+  }
+
+  let headerCount=0;
+  for(const row of allRows){
+    const isHead=row.parentElement?.tagName==='THEAD' || [...row.cells].every(c=>c.tagName==='TH');
+    if(isHead)headerCount++;
     else break;
   }
-  const bodyRows=rows.slice(headerRows.length);
-  const makeTable=()=>{
+
+  const headerRows=allRows.slice(0,headerCount);
+  const bodyRows=allRows.slice(headerCount);
+
+  const createTable=()=>{
     const t=table.cloneNode(false);
     headerRows.forEach(r=>t.appendChild(r.cloneNode(true)));
     return t;
   };
-  let t=makeTable();inner.appendChild(t);
+
+  let currentTable=createTable();
+  inner.appendChild(currentTable);
+
   for(const row of bodyRows){
-    const clone=row.cloneNode(true);t.appendChild(clone);
-    if(!fits(inner,max) && t.rows.length>headerRows.length+1){
-      t.removeChild(clone);
+    const r=row.cloneNode(true);
+    currentTable.appendChild(r);
+
+    if(!fitsPage(inner) && currentTable.rows.length>headerRows.length+1){
+      currentTable.removeChild(r);
       inner=newReportPage(report);
-      t=makeTable();inner.appendChild(t);t.appendChild(clone);
+      currentTable=createTable();
+      inner.appendChild(currentTable);
+      currentTable.appendChild(r);
     }
   }
   return inner;
 }
 function paginateReport(html){
-  const report=$('report'),src=$('reportSource');
-  src.innerHTML=`<div class="report-page"><div class="report-page-inner">${html}</div></div>`;
+  const report=$('report');
+  const src=$('reportSource');
+
+  // Fuente oculta únicamente para obtener los bloques originales.
+  src.innerHTML=`<div class="report-page-inner">${html}</div>`;
   const source=src.querySelector('.report-page-inner');
+
   report.innerHTML='';
-  const max=reportMaxHeight();
   let inner=newReportPage(report);
 
-  [...source.children].forEach(node=>{
-    const clone=node.cloneNode(true);
-    inner.appendChild(clone);
-    if(fits(inner,max))return;
+  for(const original of [...source.children]){
+    const node=original.cloneNode(true);
+    inner.appendChild(node);
 
-    inner.removeChild(clone);
+    if(fitsPage(inner))continue;
 
-    if(node.tagName==='TABLE'){
-      inner=splitTableToPages(node,report,inner,max);
-      return;
+    inner.removeChild(node);
+
+    // Si el bloque cabe completo en una hoja, pasa entero a la siguiente.
+    // Esto evita cortar títulos y párrafos pequeños innecesariamente.
+    const ownH=nodeOwnHeight(original);
+    const pageContentH=inner.clientHeight-(25.4*96/25.4*2);
+
+    if(original.tagName==='TABLE'){
+      inner=splitTableByRows(original,report,inner);
+      continue;
     }
-    if(['P','DIV'].includes(node.tagName) && node.textContent.trim().length>80){
-      inner=splitParagraphToPages(node,report,inner,max);
-      return;
+
+    if(['P','DIV'].includes(original.tagName) && ownH>pageContentH){
+      inner=newReportPage(report);
+      inner=splitLongParagraph(original,report,inner);
+      continue;
     }
+
     inner=newReportPage(report);
-    inner.appendChild(clone);
+    inner.appendChild(node);
+  }
+
+  // Elimina cualquier hoja vacía real al final.
+  const pages=[...report.querySelectorAll('.report-page')];
+  pages.forEach((page,index)=>{
+    const inn=page.querySelector('.report-page-inner');
+    const meaningful=inn.textContent.trim() || inn.querySelector('table');
+    if(index>0 && !meaningful)page.remove();
   });
 
-  [...report.querySelectorAll('.report-page')].forEach((p,i)=>{
-    const inn=p.querySelector('.report-page-inner');
-    if(i>0 && !inn.textContent.trim() && !inn.querySelector('table,img'))p.remove();
-  });
   src.innerHTML='';
 }
-function renderReport(){
+
+function renderReport(force=false){
+  const vistaActiva=$('tab-vista')?.classList.contains('active');
+  if(!force && !vistaActiva){
+    state.reportDirty=true;
+    return;
+  }
+  if(state.reportRendering)return;
+  state.reportRendering=true;
   calc();
-  if(!state.templateRows.length){$('report').innerHTML='<div class="card">No se ha cargado la plantilla CSV.</div>';$('egobText').textContent='';return}
+  if(!state.templateRows.length){$('report').innerHTML='<div class="card">No se ha cargado la plantilla CSV.</div>';$('egobText').textContent='';state.reportRendering=false;return}
   paginateReport(renderDestination('informe',false));
-  $('egobText').textContent=renderDestination('egob',true)
+  $('egobText').textContent=renderDestination('egob',true);
+  state.reportDirty=false;
+  state.reportRendering=false;
+}
+
+
+async function printReport(){
+  if(!$('tab-vista')?.classList.contains('active'))showTab('tab-vista');
+  renderReport(true);
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  window.print();
 }
 
 function snapshot(){const d={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)d[el.id]=el.type==='checkbox'?el.checked:el.value});d.owners=state.owners;d.proxies=state.proxies;d.attachments=state.attachments;d.lots=lotData().map(x=>x.a);return d}
@@ -644,7 +723,7 @@ async function init(){
  await Promise.all([loadTemplate(),loadPit(),loadCatastral(),loadProfessionals()]);
  renderLots();initMiniMap();
  const saved=localStorage.getItem('ALLPA_SUBDIVISION_APROBATORIO_V4_CSV');if(saved){try{applySnapshot(JSON.parse(saved))}catch(e){}}
- updateNroButton();renderReport();
+ updateNroButton();state.reportDirty=true;
 }
 init();
 </script>
